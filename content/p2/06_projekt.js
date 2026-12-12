@@ -3,7 +3,7 @@ CH({
   id: 'projekt2', icon: { neutral: '📘', archeolog: '📜', astronauta: '🛸', cukiernik: '📖' },
   name: { neutral: T('Platformy, nauka gry i dokumentacja', 'Platforms, onboarding and documentation'), archeolog: T('Mapy, przewodnik i dziennik wykopalisk', 'Maps, the guide and the dig journal'), astronauta: T('Statki, szkolenie i dziennik pokładowy', 'Ships, training and the logbook'), cukiernik: T('Piekarniki, pierwsza lekcja i książka przepisów', 'Ovens, the first lesson and the recipe book') },
   topic: T('Projektowanie pod platformę: PC, konsole, urządzenia mobilne, przeglądarka, VR – sterowanie, sesja, ekran, wydajność, certyfikacja; tutoriale i onboarding: nauka przez działanie, „ucz – sprawdź – połącz”, kolejność mechanik, fazy cyklu życia gracza (wdrażanie, wznoszenie, mistrzostwo, zmierzch); GDD w praktyce: struktury (Fullerton, Vital Zigns, Gamebook), sekcje funkcjonalne, opis mechanik i systemów, dokument żywy', 'Designing for platforms: PC, consoles, mobile, browser, VR – controls, sessions, screens, performance, certification; tutorials and onboarding: learning by doing, “teach – test – combine”, mechanic order, player lifecycle phases (onboarding, scaffolding, mastery, endgame); GDD in practice: structures (Fullerton, Vital Zigns, Gamebook), functional sections, describing mechanics and systems, a living document'),
-  ek: ['2.1', '2.4', '4.1'],
+  ek: ['3.4', '3.3', '4.1'],
   lessons: [
     LES('platformy2', T('Projektowanie gier na różne platformy', 'Designing games for different platforms'), {
       theory: T(`

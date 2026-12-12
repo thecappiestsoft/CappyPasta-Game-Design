@@ -3,7 +3,7 @@ CH({
   id: 'testy2', icon: { neutral: '🧪', archeolog: '🔍', astronauta: '👩‍🚀', cukiernik: '👅' },
   name: { neutral: T('Testy, dane i gra z innymi', 'Tests, data and playing with others'), archeolog: T('Ekspedycja badawcza', 'The research expedition'), astronauta: T('Symulator i załoga', 'The simulator and the crew'), cukiernik: T('Degustacja i przyjęcie', 'Tasting and the party') },
   topic: T('Playtesty wg J. Schella i Gamebooka: typy testów, pięć pytań (po co, z kim, gdzie, co, jak), zachowanie prowadzącego, obserwacja; interpretacja wyników: ankieta i wywiad, dane jakościowe i ilościowe, telemetria, mapy cieplne, priorytety poprawek; gry wieloosobowe: tryby, współpraca i rywalizacja, matchmaking, balans asymetryczny, komunikacja, toksyczność, opóźnienia sieci', 'Playtests after J. Schell and Gamebook: test types, five questions (why, who, where, what, how), facilitator behaviour, observation; interpreting results: surveys and interviews, qualitative and quantitative data, telemetry, heatmaps, fix priorities; multiplayer games: modes, co-op and competition, matchmaking, asymmetric balance, communication, toxicity, network latency'),
-  ek: ['3.1', '3.2', '2.2'],
+  ek: ['4.2', '2.3', '1.2'],
   lessons: [
     LES('playtest', T('Playtesty – planowanie i przeprowadzanie testów gry', 'Playtests – planning and running game tests'), {
       theory: T(`

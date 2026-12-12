@@ -3,7 +3,7 @@ CH({
   id: 'systemy', icon: { neutral: '⚙️', archeolog: '🪙', astronauta: '⛽', cukiernik: '🍯' },
   name: { neutral: T('Systemy: ekonomia, progresja, papier', 'Systems: economy, progression, paper'), archeolog: T('Skarbiec i mapy na papirusie', 'The treasury and papyrus maps'), astronauta: T('Paliwo, orbity i makiety', 'Fuel, orbits and mock-ups'), cukiernik: T('Spiżarnia, przepis i szkic tortu', 'The pantry, the recipe and the cake sketch') },
   topic: T('Ekonomia: źródła i ujścia, waluty, przepływy, inflacja, handel, symulacja w arkuszu; progresja: krzywe doświadczenia (liniowa, wykładnicza, logarytmiczna), skalowanie przeciwników, dynamiczna trudność, losowość i wartość oczekiwana; paper prototyping: materiały, karty i plansze, pytania prototypu, szybkie iteracje', 'Economy: sources and sinks, currencies, flows, inflation, trading, spreadsheet simulation; progression: XP curves (linear, exponential, logarithmic), enemy scaling, dynamic difficulty, randomness and expected value; paper prototyping: materials, cards and boards, prototype questions, fast iterations'),
-  ek: ['2.2', '2.3', '3.2'],
+  ek: ['2.2', '2.3', '4.2'],
   lessons: [
     LES('ekonomia', T('Ekonomia w grach – zarządzanie zasobami i walutą', 'Game economies – managing resources and currency'), {
       theory: T(`

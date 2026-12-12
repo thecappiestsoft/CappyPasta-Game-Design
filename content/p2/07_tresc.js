@@ -3,7 +3,7 @@ CH({
   id: 'tresc', icon: { neutral: '📜', archeolog: '🗝️', astronauta: '🧭', cukiernik: '🎂' },
   name: { neutral: T('Questy i lekcje z cudzych błędów', 'Quests and lessons from others’ mistakes'), archeolog: T('Zlecenia i klątwy przeszłości', 'Commissions and curses of the past'), astronauta: T('Misje i katastrofy', 'Missions and disasters'), cukiernik: T('Zamówienia i zakalce', 'Orders and soggy bottoms') },
   topic: T('Osiągnięcia, misje i questy: typy zadań, struktura questa (zahaczenie, rozwój, zwrot, rozwiązanie), wybory i konsekwencje, dziennik zadań, rodzaje osiągnięć i ich wpływ na typy graczy; błędy projektowe w znanych grach: obietnice a rzeczywistość, premiera w złym stanie, ekonomia i płatności, zakończenia, uciążliwe misje – i jak twórcy je naprawiali', 'Achievements, missions and quests: task types, quest structure (hook, development, twist, resolution), choices and consequences, the quest log, achievement kinds and player types; design mistakes in famous games: promises vs reality, broken launches, economies and payments, endings, tedious missions – and how creators fixed them'),
-  ek: ['2.2', '3.3', '4.3'],
+  ek: ['2.1', '2.2', '1.3', '4.2'],
   lessons: [
     LES('questy', T('Projektowanie systemu osiągnięć, misji i questów', 'Designing achievement, mission and quest systems'), {
       theory: T(`

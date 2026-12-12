@@ -3,7 +3,7 @@ CH({
   id: 'jam2', icon: { neutral: '🔥', archeolog: '⛏️', astronauta: '🚀', cukiernik: '🍕' },
   name: { neutral: T('Game jam – od tematu do premiery', 'Game jam – from theme to release'), archeolog: T('Wykopaliska na czas', 'Excavation against the clock'), astronauta: T('Odliczanie do startu', 'Countdown to launch'), cukiernik: T('Wypiek na ekspresowym zamówieniu', 'An express-order bake') },
   topic: T('Game jam w praktyce: temat i burza mózgów, „serce pomysłu”, MVP i walka z rozrostem zakresu, role i harmonogram blokowy, tablica zadań; realizacja: szare pudełka w pierwszych godzinach, kontrola wersji, licencje zasobów, metoda gumowej kaczuszki, cięcia kryzysowe, zamrożenie funkcji; testy i poprawki: priorytety błędów, szybkie playtesty, polerowanie, build i strona gry, feedback metodą P.U.R.E.', 'A game jam in practice: theme and brainstorming, the “heart of the idea”, MVP and fighting scope creep, roles and a block schedule, a task board; production: grey boxes in the first hours, version control, asset licences, rubber-duck debugging, crisis cuts, feature freeze; testing and fixes: bug priorities, quick playtests, polish, the build and game page, P.U.R.E. feedback'),
-  ek: ['3.2', '4.1', '4.2'],
+  ek: ['4.3', '4.2', '1.3'],
   lessons: [
     LES('jam_plan', T('Game jam – planowanie gry w zespole', 'Game jam – planning a game as a team'), {
       theory: T(`

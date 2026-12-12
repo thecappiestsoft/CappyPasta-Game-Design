@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Bundle the course into ONE self-contained HTML file: dist/kapipasta-game-design.html
    (handy for sharing as a single file or hosting where only one file is allowed).
-   All scripts and styles from index.html are inlined: the KapiWeb page runner
+   All scripts and styles from index.html are inlined: the app, KapiLab demos
    and the course data.
    Usage: node tools/build.js && node tools/bundle.js                                              */
 const fs = require('fs'), path = require('path');

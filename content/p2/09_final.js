@@ -3,7 +3,7 @@ CH({
   id: 'final', icon: { neutral: '🏆', archeolog: '🏛️', astronauta: '🌟', cukiernik: '🎉' },
   name: { neutral: T('Wielki finał: pokaz i portfolio', 'Grand finale: showcase and portfolio'), archeolog: T('Wystawa w muzeum', 'The museum exhibition'), astronauta: T('Lądowanie i raport z misji', 'Landing and the mission report'), cukiernik: T('Pokaz cukierniczy', 'The pastry show') },
   topic: T('Prezentacja projektu: pitch w 30 sekund, struktura pokazu, demo na żywo, materiały (zrzuty, zwiastun, strona), kryteria oceny, przyjmowanie feedbacku; ewaluacja: kamienie milowe (MVP, alfa, beta, wersja finalna), style procesu (Powłoka–Szkielet, Szkielet–Powłoka, projektowanie graczocentryczne), postmortem, portfolio game designera: studia przypadków, dokumentacja procesu, jakość ponad ilość', 'Project presentation: a 30-second pitch, showcase structure, live demo, materials (screenshots, trailer, page), evaluation criteria, receiving feedback; evaluation: milestones (MVP, alpha, beta, final), process styles (Skin–Skeleton, Skeleton–Skin, player-centred design), postmortems, a game designer’s portfolio: case studies, process documentation, quality over quantity'),
-  ek: ['4.3', '4.4'],
+  ek: ['4.2', '4.3', '4.4'],
   lessons: [
     LES('prezentacja', T('Prezentacja i ewaluacja projektu gry', 'Presenting and evaluating a game project'), {
       theory: T(`
