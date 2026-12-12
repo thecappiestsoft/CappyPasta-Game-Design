@@ -398,3 +398,46 @@ LAB.screens = { ico: '📱', name: { pl: 'Jedna gra – różne ekrany', en: 'On
   }
   draw();
 } };
+
+/* 🔷 Grafika 3D: siatka, wielokąty, cieniowanie */
+LAB.mesh = { ico: '🔷', name: { pl: 'Model 3D – wierzchołki, wielokąty, cieniowanie', en: '3D model – vertices, polygons, shading' }, mount(el) {
+  const st = { wire: true, fill: true, light: true, sub: 1, spin: true };
+  const det = LAB.slider(el, LAB.L('Szczegółowość (podziały)', 'Detail (subdivisions)'), 0, 3, 1, 1, v => ['low-poly', LAB.L('średnio', 'medium'), LAB.L('dużo', 'high'), 'high-poly'][v], v => { st.sub = v; build(); });
+  LAB.toggles(el, [['fill', LAB.L('ściany (wypełnienie)', 'faces (fill)')], ['wire', LAB.L('siatka (krawędzie)', 'wireframe (edges)')], ['light', LAB.L('oświetlenie', 'lighting')], ['spin', LAB.L('obrót', 'rotate')]], st);
+  const c = LAB.canvas(el, 560, 300); const g = c.g; const out = LAB.out(el);
+  let V = [], F = [];
+  function build() {
+    const t = (1 + Math.sqrt(5)) / 2; V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(v => { const l = Math.hypot(...v); return v.map(x => x / l); });
+    F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+    for (let s = 0; s < st.sub; s++) { const cache = {}; const mid = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; if (cache[k] !== undefined) return cache[k]; const m = V[a].map((x, i) => (x + V[b][i]) / 2); const l = Math.hypot(...m); V.push(m.map(x => x / l)); return (cache[k] = V.length - 1); }; const NF = []; F.forEach(([a, b, c2]) => { const ab = mid(a, b), bc = mid(b, c2), ca = mid(c2, a); NF.push([a, ab, ca], [b, bc, ab], [c2, ca, bc], [ab, bc, ca]); }); F = NF; }
+    out.innerHTML = `${LAB.L('Wierzchołki', 'Vertices')}: <b>${V.length}</b> · ${LAB.L('trójkąty (wielokąty)', 'triangles (polygons)')}: <b>${F.length}</b><br><small>${LAB.L('Więcej wielokątów = gładszy kształt, ale większe obciążenie karty graficznej. Gry używają kilku wersji modelu (LOD) – prostszych dla obiektów w oddali.', 'More polygons = a smoother shape but more GPU load. Games use several versions (LOD) – simpler ones for distant objects.')}</small>`;
+  }
+  build(); let a = 0;
+  LAB.loop(c, dt => {
+    if (st.spin) a += dt * .6; const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(.5), sb = Math.sin(.5);
+    const P = V.map(([x, y, z]) => { let X = x * ca + z * sa, Z = -x * sa + z * ca, Y = y * cb - Z * sb; Z = y * sb + Z * cb; return [X, Y, Z]; });
+    g.clearRect(0, 0, g.W, g.H); const S = 110, cx = g.W / 2, cy = g.H / 2;
+    const tri = F.map(f => { const [p, q, r] = f.map(i => P[i]); const z = (p[2] + q[2] + r[2]) / 3; const ux = q[0] - p[0], uy = q[1] - p[1], uz = q[2] - p[2], vx = r[0] - p[0], vy = r[1] - p[1], vz = r[2] - p[2]; const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]; const nl = Math.hypot(...n) || 1; return { p, q, r, z, n: n.map(x => x / nl) }; }).filter(t => t.n[2] < 0).sort((A, B) => B.z - A.z);
+    tri.forEach(t => { g.beginPath(); [t.p, t.q, t.r].forEach(([x, y], i) => i ? g.lineTo(cx + x * S, cy - y * S) : g.moveTo(cx + x * S, cy - y * S)); g.closePath(); if (st.fill) { const L = st.light ? Math.max(.15, -(t.n[0] * -.4 + t.n[1] * .5 + t.n[2] * -.75)) : .75; g.fillStyle = `hsl(265,60%,${Math.round(25 + L * 45)}%)`; g.fill(); } if (st.wire) { g.strokeStyle = st.fill ? 'rgba(255,255,255,.55)' : '#7c4dff'; g.lineWidth = 1; g.stroke(); } });
+  });
+} };
+
+/* 🔺 Język kształtów w projektowaniu postaci */
+LAB.shapes = { ico: '🔺', name: { pl: 'Język kształtów – projekt postaci', en: 'Shape language – character design' }, mount(el) {
+  const st = { shape: 'circle', hue: 30 };
+  LAB.btns(el, [['⚪ ' + LAB.L('koło', 'circle'), () => { st.shape = 'circle'; draw(); }], ['⬛ ' + LAB.L('kwadrat', 'square'), () => { st.shape = 'square'; draw(); }], ['🔺 ' + LAB.L('trójkąt', 'triangle'), () => { st.shape = 'triangle'; draw(); }]]);
+  LAB.slider(el, LAB.L('Kolor (odcień)', 'Colour (hue)'), 0, 359, 1, 30, v => v + '°', v => { st.hue = v; draw(); });
+  const st2 = { sil: false }; LAB.toggles(el, [['sil', LAB.L('pokaż tylko sylwetkę', 'silhouette only')]], st2); el.addEventListener('change', () => draw());
+  const c = LAB.canvas(el, 520, 260); const g = c.g; const out = LAB.out(el);
+  function body(x, y, s, kind) { g.beginPath(); if (kind === 'circle') { g.ellipse(x, y, 52 * s, 60 * s, 0, 0, 6.28); } else if (kind === 'square') { g.rect(x - 55 * s, y - 62 * s, 110 * s, 124 * s); } else { g.moveTo(x, y - 75 * s); g.lineTo(x + 55 * s, y + 62 * s); g.lineTo(x - 55 * s, y + 62 * s); g.closePath(); } }
+  function draw() {
+    g.clearRect(0, 0, g.W, g.H); const col = st2.sil ? '#222' : `hsl(${st.hue},65%,55%)`, dark = st2.sil ? '#222' : `hsl(${st.hue},55%,35%)`;
+    const x = 160, y = 140; g.fillStyle = col; body(x, y, 1, st.shape); g.fill();
+    g.fillStyle = dark; if (st.shape === 'circle') { g.beginPath(); g.arc(x - 24, y + 62, 14, 0, 6.28); g.arc(x + 24, y + 62, 14, 0, 6.28); g.fill(); } else if (st.shape === 'square') { g.fillRect(x - 45, y + 60, 30, 26); g.fillRect(x + 15, y + 60, 30, 26); g.fillRect(x - 75, y - 30, 22, 60); g.fillRect(x + 53, y - 30, 22, 60); } else { g.beginPath(); g.moveTo(x - 30, y - 50); g.lineTo(x - 55, y - 95); g.lineTo(x - 15, y - 62); g.moveTo(x + 30, y - 50); g.lineTo(x + 55, y - 95); g.lineTo(x + 15, y - 62); g.fill(); }
+    if (!st2.sil) { g.fillStyle = '#fff'; const ey = st.shape === 'triangle' ? y - 5 : y - 20; [[-18, ey], [18, ey]].forEach(([dx, yy]) => { g.beginPath(); st.shape === 'triangle' ? (g.moveTo(x + dx - 10, yy - 4), g.lineTo(x + dx + 10, yy + 2), g.lineTo(x + dx - 8, yy + 6)) : g.arc(x + dx, yy, st.shape === 'circle' ? 10 : 7, 0, 6.28); g.fill(); }); g.fillStyle = '#1f2937'; [[-18, ey], [18, ey]].forEach(([dx, yy]) => { g.beginPath(); g.arc(x + dx + (st.shape === 'triangle' ? 0 : 1), yy + 1, 3.5, 0, 6.28); g.fill(); }); }
+    const D = LAB.pl() ? { circle: ['przyjazny', 'miękki', 'bezpieczny', 'zabawny'], square: ['silny', 'stabilny', 'godny zaufania', 'uparty'], triangle: ['niebezpieczny', 'dynamiczny', 'sprytny', 'agresywny'] } : { circle: ['friendly', 'soft', 'safe', 'playful'], square: ['strong', 'stable', 'trustworthy', 'stubborn'], triangle: ['dangerous', 'dynamic', 'cunning', 'aggressive'] };
+    g.fillStyle = LAB.col('--text', '#222'); g.font = '700 15px Inter, sans-serif'; g.fillText(LAB.L('Gracz odczyta tę postać jako:', 'Players will read this character as:'), 290, 70); g.font = '14px Inter, sans-serif'; D[st.shape].forEach((w, i) => g.fillText('• ' + w, 300, 100 + i * 24));
+    out.innerHTML = { circle: LAB.L('Koła: przyjaźni bohaterowie i maskotki (np. Kirby).', 'Circles: friendly heroes and mascots (e.g. Kirby).'), square: LAB.L('Kwadraty: siłacze, obrońcy, „ściany” w drużynie.', 'Squares: strongmen, defenders, team “walls”.'), triangle: LAB.L('Trójkąty: złoczyńcy, drapieżniki, postacie szybkie i ostre.', 'Triangles: villains, predators, fast and sharp characters.') }[st.shape] + (st2.sil ? LAB.L(' Dobra postać jest rozpoznawalna po samej sylwetce!', ' A good character is recognisable by silhouette alone!') : '');
+  }
+  draw();
+} };
