@@ -27,7 +27,7 @@ ${CARDS([
 <li><b>Toksyczność</b> – nie karmimy trolli, ale też nie ignorujemy realnych problemów graczy.</li>
 </ul>
 <h2>Pętla feedbacku</h2>
-${CYCLE([T('słuchaj graczy', 'listen'), T('zbieraj i grupuj', 'collect'), T('przekaż zespołowi', 'pass on'), T('ogłoś zmiany', 'announce'), T('podziękuj', 'thank')], T('Feedback', 'Feedback'))}
+${CYCLE(['słuchaj', 'zbieraj', 'przekaż zespołowi', 'ogłoś zmiany', 'podziękuj'], 'Feedback')}
 <h2>Kryzys – co robić?</h2>
 ${STEPS([
   ['⚡', 'Szybka reakcja', 'Potwierdź problem („wiemy, pracujemy nad tym”), nawet jeśli nie znasz jeszcze rozwiązania.'],

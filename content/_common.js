@@ -48,6 +48,7 @@ function VS(a, b) { const col = ([t, p], k) => `<div class="vs-col vs${k}"><h4>$
 function STEPS(items) { return `<div class="gsteps">${items.map(([i, t, d], k) => `<div class="gstep"><div class="gsn">${i}</div><div><b>${k + 1}. ${t}</b><p>${d}</p></div></div>`).join('')}</div>`; }
 // pętla (cykl) jako SVG: [tekst, …]
 function CYCLE(items, title) {
+  if (items.some(x => typeof x !== 'string')) throw new Error('CYCLE: items must be plain strings (use separate PL/EN calls)');
   const n = items.length, R = 120, cx = 200, cy = 160, cols = ['#7c4dff', '#ff7043', '#29b6f6', '#66bb6a', '#ffca28', '#ec407a', '#26a69a'];
   const pts = items.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
   let s = `<svg class="gcycle" viewBox="0 0 400 320" role="img" aria-label="${title || ''}"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
