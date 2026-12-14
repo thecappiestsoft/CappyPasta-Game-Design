@@ -1,5 +1,7 @@
 # KapiPasta - Game Design
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Game Design na CappySoft.pl](https://cappysoft.pl/2026/12/12/kapipasta-game-design/)
+
 Kurs projektowania gier z kapibarą Kapi, w dwóch poziomach do wyboru w jednej aplikacji. Prowadzi od pytania „czym jest gra?” do własnego game jamu, prezentacji projektu i portfolio. Działa w przeglądarce, bez instalacji i bez internetu, po polsku i po angielsku.
 
 Kurs jest zrobiony tak, żeby uczeń **robił, a nie tylko czytał**. W kursie są:
