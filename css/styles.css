@@ -571,7 +571,7 @@ textarea.w-input{resize:none}
 .skills td.wrap{white-space:normal;min-width:260px}
 .cin{color:#e5c07b}.term .cin{color:var(--warn)}
 
-/* ===== KapiPasta React: syntax extras ===== */
+/* ===== CappyPasta React: syntax extras ===== */
 .code .xt,.ed-hl .xt{color:var(--c-xt)}.code .xa{color:var(--c-xa)}
 .opts.mono .opt{align-items:flex-start}.opts.mono .opt pre{margin:0;font-family:'JetBrains Mono',monospace;font-size:12.5px;white-space:pre-wrap;text-align:left}
 /* live browser preview */
@@ -622,7 +622,7 @@ textarea.w-input{resize:none}
 .hreq pre,.hres pre{margin:4px 0 0;font-size:12px;white-space:pre-wrap}.hres b.st2{color:#2e9e5b}.hres b.st4{color:#d97706}.hres b.st5{color:#d14343}.hres b.st3{color:#2d7fd3}
 .tb-logo .lg svg{display:block}.tb-logo .lg{background:#20232a!important}
 
-/* ===== KapiPasta - Django: pliki, Run, terminal, przeglądarka, baza ===== */
+/* ===== CappyPasta - Django: pliki, Run, terminal, przeglądarka, baza ===== */
 .fi.py{background:#3572a5;color:#ffd43b;font-size:9px}.fi.html{background:#e44d26;color:#fff}.fi.db,.fi.img,.fi.txt{background:none;font-size:11px}
 .ide-vscode .fi.py{color:#3572a5}.ide-vscode .fi.html{color:#e44d26}
 .run{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:10px 0;background:var(--con)}
@@ -650,7 +650,7 @@ textarea.w-input{resize:none}
 details.ctx{border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:8px 0}details.ctx summary{cursor:pointer;font-size:13px;color:var(--muted)}
 .chip.bad{color:var(--bad)}
 
-/* ===== KapiPasta - Testy jednostkowe ===== */
+/* ===== CappyPasta - Testy jednostkowe ===== */
 .ide-vs{--c-dec:#4ec9b0;--c-dt:#c586c0;--c-dv:#9cdcfe}.ide-vs.light{--c-dec:#2b91af}
 .ide-vs .statusbar{background:#68217a;color:#fff}.ide-vs.dark .statusbar{background:#68217a}
 .ide-intellij{--accent:#3574f0}
@@ -707,7 +707,7 @@ table.tt{border-collapse:collapse;margin:10px 0;font-size:13px;width:100%}table.
 
 .chip.ttimer{font-variant-numeric:tabular-nums}.chip.ttimer.paused{opacity:.55}
 
-/* ===================== KapiPasta - Algorytmy ===================== */
+/* ===================== CappyPasta - Algorytmy ===================== */
 /* schemat blokowy */
 .flowsvg{font:12.5px Inter,system-ui,sans-serif;max-width:100%;height:auto;display:block}
 .flowbox{background:var(--editor);border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0;overflow:auto;max-height:640px}
@@ -859,7 +859,7 @@ table.tt{border-collapse:collapse;margin:10px 0;font-size:13px;width:100%}table.
 .keyidea{background:color-mix(in srgb,var(--accent) 10%,var(--card));border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px;margin:10px 0}
 pre.plain{background:var(--editor);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow:auto}
 
-/* ===== KapiPasta - Android ===== */
+/* ===== CappyPasta - Android ===== */
 .fi.kt{background:linear-gradient(135deg,#7f52ff,#c711e1 60%,#e44857);color:#fff;font-weight:800;font-size:9px}.fi.xml{background:#3ddc84;color:#073b1d;font-size:8px;font-weight:800}
 .ide-intellij .vt-run{background:#3ddc84;color:#073b1d}
 /* Running Devices: emulator obok edytora */

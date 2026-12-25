@@ -1,4 +1,4 @@
-/* ===== KapiPasta: wspólne usprawnienia interfejsu (js/ui2.js) ===== */
+/* ===== CappyPasta: wspólne usprawnienia interfejsu (js/ui2.js) ===== */
 /* --- skrzydełko panelu tematów (szyna obok panelu) --- */
 .kp-rail{position:relative;width:0;flex:0 0 0;z-index:30}
 .kp-wing{position:absolute;top:50%;transform:translateY(-50%);right:0;display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -46,5 +46,5 @@ body.dark{color-scheme:dark}
 .tb-run.kp-run2 .tb-lbl{font-size:12px;font-weight:600}
 header.toolbar .menubar.kp-menu{display:flex;align-items:center}
 
-/* --- układ: tematy po lewej, asystent Kapi po prawej (jak w KapiPaście Python) --- */
+/* --- układ: tematy po lewej, asystent Kapi po prawej (jak w CappyPaście Python) --- */
 @media (max-width:1180px){.workspace > .kapi-panel{display:none}}

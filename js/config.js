@@ -1,4 +1,4 @@
-/* ===== KapiPasta - Game Design: ustawienia aplikacji ===== */
+/* ===== CappyPasta - Game Design: ustawienia aplikacji ===== */
 window.APPCFG = {
   app: 'kapigd', ls: 'kapigd-v1', lst: 'kapigd-teacher-v1', pfx: 'KAPIGD1', short: 'Game Design',
   courses: {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KapiPasta - Game Design: test interfejsu w prawdziwym Chrome (Playwright).
+"""CappyPasta - Game Design: test interfejsu w prawdziwym Chrome (Playwright).
 Otwiera aplikację, przechodzi przez każdą lekcję (teoria + dema) i rozwiązuje każde zadanie tak, jak zrobiłby to uczeń
 (klikając przyciski i wpisując odpowiedzi), a potem sprawdza, czy aplikacja uznała zadanie za zaliczone.
 Użycie: python3 tools/uitest.py [--course=p1] [--shots=katalog] [--lang=pl|en]"""

@@ -1,6 +1,6 @@
-/* ===== KapiPasta - Game Design: lekcje, nowe typy zadań, Warsztat projektanta, źródła =====
+/* ===== CappyPasta - Game Design: lekcje, nowe typy zadań, Warsztat projektanta, źródła =====
    Nadpisuje ogólne widoki z js/app.js. Typy zadań: quiz, multi, tf, order, match, cat, num, fill, err, proj.
-   Odpowiedzi sprawdzane są skrótami (js/seal.js) – tak jak w pozostałych KapiPastach. */
+   Odpowiedzi sprawdzane są skrótami (js/seal.js) – tak jak w pozostałych CappyPastach. */
 const PL = () => S.lang === 'pl';
 const L2 = (pl, en) => (PL() ? pl : en);
 const SEP = '\u0001';
@@ -273,7 +273,7 @@ ${r ? `<div class="gcards" style="--cols:3"><div class="gcard jamc"><div class="
   return h + '</div>';
 };
 const KAPI_INLINE = t => `<div class="kapisay"><i class="cpy"></i><div class="bubble">${t}</div></div>`;
-function gddText() { const g = S.gdd || {}; return `# ${g.title || 'GDD'}\n\n` + GDD_FIELDS().filter(([k]) => k !== 'title').map(([k, l]) => `## ${l}\n${(g[k] || '').trim() || '—'}`).join('\n\n') + `\n\n— KapiPasta - Game Design · ${S.name || ''} · ${todayStr()}\n`; }
+function gddText() { const g = S.gdd || {}; return `# ${g.title || 'GDD'}\n\n` + GDD_FIELDS().filter(([k]) => k !== 'title').map(([k, l]) => `## ${l}\n${(g[k] || '').trim() || '—'}`).join('\n\n') + `\n\n— CappyPasta - Game Design · ${S.name || ''} · ${todayStr()}\n`; }
 function gddSync() { S.gdd = S.gdd || {}; document.querySelectorAll('[data-gdd]').forEach(x => { S.gdd[x.dataset.gdd] = x.value; }); }
 
 /* ---------- źródła (bibliografia) ---------- */

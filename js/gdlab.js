@@ -1,4 +1,4 @@
-/* ===== KapiLab: interaktywne dema w lekcjach KapiPasta - Game Design =====
+/* ===== CappyLab: interaktywne dema w lekcjach CappyPasta - Game Design =====
    W treści: DEMO('nazwa') → <div class="gdemo" data-demo="nazwa">. Każde demo to LAB.nazwa = { ico, name, mount(el, o) }.
    Dema same kończą animacje, gdy znikną z ekranu (canvas.isConnected). */
 window.LAB = {
@@ -6,7 +6,7 @@ window.LAB = {
     root.querySelectorAll('.gdemo:not([data-on])').forEach(el => {
       const d = LAB[el.dataset.demo]; el.dataset.on = 1; if (!d || !d.mount) return;
       let o = {}; try { o = JSON.parse(el.dataset.o || '{}'); } catch (e) { o = {}; }
-      el.innerHTML = `<div class="gd-h"><span>${d.ico} ${LAB.t(d.name)}</span><span class="gd-tag">🧪 KapiLab</span></div><div class="gd-b"></div>`;
+      el.innerHTML = `<div class="gd-h"><span>${d.ico} ${LAB.t(d.name)}</span><span class="gd-tag">🧪 CappyLab</span></div><div class="gd-b"></div>`;
       const body = el.querySelector('.gd-b');
       try { d.mount(body, o); } catch (e) { body.textContent = 'Demo error: ' + e.message; console.error(e); }
       el.addEventListener('input', () => LAB.used(el.dataset.demo), { once: true });

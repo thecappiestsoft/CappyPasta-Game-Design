@@ -1,11 +1,11 @@
-# KapiPasta - Game Design
+# CappyPasta - Game Design
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Game Design na CappySoft.pl](https://cappysoft.pl/2026/12/12/kapipasta-game-design/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Game Design na CappySoft.pl](https://cappysoft.pl/2026/12/12/kapipasta-game-design/)
 
 Kurs projektowania gier z kapibarą Kapi, w dwóch poziomach do wyboru w jednej aplikacji. Prowadzi od pytania „czym jest gra?” do własnego game jamu, prezentacji projektu i portfolio. Działa w przeglądarce, bez instalacji i bez internetu, po polsku i po angielsku.
 
 Kurs jest zrobiony tak, żeby uczeń **robił, a nie tylko czytał**. W kursie są:
-- 22 interaktywne dema „KapiLab” wbudowane w teorię: kości, krzywe XP, ekonomia, AI przeciwnika, whitebox, fizyka skoku, generator dźwięków, pixel art i inne,
+- 22 interaktywne dema „CappyLab” wbudowane w teorię: kości, krzywe XP, ekonomia, AI przeciwnika, whitebox, fizyka skoku, generator dźwięków, pixel art i inne,
 - zadania projektowe, w których uczeń buduje własną grę krok po kroku,
 - Warsztat, czyli notatnik projektu gry,
 - trzy przygody: **Archeolog 🏺**, **Astronauta 🚀**, **Cukiernik 🧁**,
@@ -54,7 +54,7 @@ Każdy temat ma teorię z ramkami (Kapi mówi, wskazówki, ostrzeżenia, podsumo
   - wskazywanie błędu w dokumencie projektowym,
   - **zadania projektowe**: pola z minimalną liczbą słów i lista kontrolna. Odpowiedzi widzi nauczyciel.
 - **Sprawdzanie:** odpowiedzi są zapisane w kursie jako skróty (hash), więc nie da się ich podejrzeć w kodzie strony.
-- **KapiLab:** dema w `js/gdlab.js`, rysowane na `canvas`, bez zewnętrznych bibliotek.
+- **CappyLab:** dema w `js/gdlab.js`, rysowane na `canvas`, bez zewnętrznych bibliotek.
 - **Warsztat:** notatnik projektu gry (pitch, gatunek, grupa docelowa, pętla rozgrywki…) i laboratorium z wszystkimi demami.
 - **Panel nauczyciela:**
   - efekty kształcenia,
@@ -72,7 +72,7 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/kapipasta-game-design.html`.
+Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/cappypasta-game-design.html`.
 
 ## Budowanie i testy
 
@@ -99,9 +99,9 @@ CI (GitHub Actions) uruchamia build, test interfejsu w obu językach i bundle.
 
 ## Struktura
 
-- `js/app.js`, `js/ui2.js`, `js/scenes.js`: silnik aplikacji KapiPasta
+- `js/app.js`, `js/ui2.js`, `js/scenes.js`: silnik aplikacji CappyPasta
 - `js/gdui.js`: widoki lekcji i zadań, Warsztat, panel nauczyciela
-- `js/gdlab.js`: interaktywne dema KapiLab
+- `js/gdlab.js`: interaktywne dema CappyLab
 - `js/config.js`: kursy, przygody, efekty kształcenia
 - `js/i18n-app.js`: teksty interfejsu i bibliografia (`GD_BIB`), widoczna w aplikacji na stronie startowej („Źródła i bibliografia”)
 - `css/gd.css`: styl „Kapi Engine”

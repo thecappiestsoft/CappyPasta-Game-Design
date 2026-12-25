@@ -1,4 +1,4 @@
-/* ===== KapiSeal: answers are not stored as plain text in the course data =====
+/* ===== CappySeal: answers are not stored as plain text in the course data =====
    tools/build.js replaces answer fields of every task (a, ans, line, sol, fix, why, expect) with:
    - verification hashes (ah, ansh, lh) – the app checks a student's answer by hashing it,
    - a sealed blob (x) – opened only when the app needs the text (after a correct answer or a revealed solution).

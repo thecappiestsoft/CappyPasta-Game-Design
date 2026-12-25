@@ -7,7 +7,7 @@ const HATS = {
   // cleric: golden halo
   cleric: '<ellipse cx="96" cy="14" rx="20" ry="5.5" fill="none" stroke="#f2c14e" stroke-width="3.2"/><ellipse cx="96" cy="14" rx="20" ry="5.5" fill="none" stroke="#fff3c4" stroke-width="1" opacity=".8"/>'
 };
-// klimaty KapiPasta - Django
+// klimaty CappyPasta - Django
 HATS.informatyk = '<path d="M82 25 Q97 13 114 31" stroke="#2b2f36" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
 HATS.lekarz = '<path d="M76 34 Q94 10 113 30 L111 35 Q94 24 78 38 Z" fill="#ffffff" stroke="#b0bec5" stroke-width="1.2"/><rect x="91" y="24.9" width="6" height="2.2" fill="#e5534b"/><rect x="92.9" y="23" width="2.2" height="6" fill="#e5534b"/>';
 HATS.sprzedawca = '<path d="M76 34 Q95 8 114 31 Z" fill="#e5534b"/><path d="M108 30 Q126 28 131 35 Q118 35 106 33 Z" fill="#a62a24"/><circle cx="95" cy="19" r="2.6" fill="#a62a24"/>';
@@ -17,14 +17,14 @@ const EXTRA = {
   sprzedawca: '<rect x="68" y="62" width="18" height="10" rx="2" fill="#fff" stroke="#e5534b" stroke-width="1.2"/><text x="70" y="69.5" font-size="5.5" font-family="Arial" font-weight="700" fill="#333">KAPI</text>',
 };
 
-// klimaty KapiPasta - Testy jednostkowe
+// klimaty CappyPasta - Testy jednostkowe
 HATS.strazak = '<path d="M74 34 Q92 4 116 30 Z" fill="#d32f2f"/><path d="M66 35 Q92 29 126 33 Q122 39 92 38 Q70 39 66 35 Z" fill="#b71c1c"/><path d="M95 9 Q98 21 96 32" stroke="#ff8a80" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="88" cy="25" r="4" fill="#ffd54f" stroke="#b8860b" stroke-width="1"/>';
 HATS.fotograf = '<path d="M77 31 Q88 13 112 22 Q121 27 113 31 Q96 26 77 34 Z" fill="#37474f"/><circle cx="97" cy="15" r="2.4" fill="#37474f"/>';
 HATS.nauczyciel = '<circle cx="95" cy="40" r="6.2" fill="rgba(200,230,255,.25)" stroke="#3e2723" stroke-width="1.9"/><path d="M101.2 40 L110 39" stroke="#3e2723" stroke-width="1.7"/><path d="M88.8 40 L82 36.5" stroke="#3e2723" stroke-width="1.7"/>';
 EXTRA.strazak = '<rect x="64" y="58" width="10" height="17" rx="3.5" fill="#e53935"/><rect x="66.5" y="54.5" width="5" height="4.5" fill="#424242"/><path d="M72 56 q7 -3 9 4" stroke="#424242" stroke-width="1.7" fill="none"/><rect x="66" y="63" width="6" height="4" fill="#fff" opacity=".85"/>';
 EXTRA.fotograf = '<path d="M84 52 Q86 66 96 69 Q106 71 110 62" stroke="#263238" stroke-width="1.6" fill="none"/><rect x="87" y="65" width="19" height="13" rx="2.5" fill="#263238"/><circle cx="96.5" cy="71.5" r="4.3" fill="#90caf9" stroke="#eceff1" stroke-width="1.3"/><rect x="101" y="63" width="4" height="3" fill="#263238"/><circle cx="103.5" cy="68" r="1" fill="#ffca28"/>';
 EXTRA.nauczyciel = '<rect x="62" y="60" width="19" height="14" rx="1.6" fill="#1565c0"/><rect x="64" y="62" width="15" height="10" fill="#e3f2fd"/><path d="M71.5 62 v10" stroke="#1565c0" stroke-width="1"/><path d="M65.5 65 h4 M65.5 68 h4 M73.5 65 h4" stroke="#90a4ae" stroke-width=".8"/><text x="73.5" y="70.6" font-size="4.5" font-family="Arial" font-weight="700" fill="#e53935">6</text>';
-// klimaty KapiPasta - Algorytmy
+// klimaty CappyPasta - Algorytmy
 HATS.bilety = '<path d="M73 32 Q74 16 95 15 Q117 16 118 31 Z" fill="#1f3a68"/><rect x="73" y="27" width="45" height="5.5" rx="1.5" fill="#d4a017"/><path d="M102 31 Q120 29 130 36 Q115 37.5 101 34.5 Z" fill="#14284a"/><circle cx="94" cy="21.5" r="3.2" fill="#d4a017" stroke="#8a6500" stroke-width=".8"/>';
 HATS.odkrywca = '<path d="M72 33 Q75 12 96 11 Q117 12 120 33 Z" fill="#cdb582"/><path d="M63 34 Q96 26.5 131 34 Q123 40 96 38 Q71 40 63 34 Z" fill="#a8915c"/><path d="M73 30.5 Q96 25.5 119 30.5" stroke="#6d5a33" stroke-width="2.6" fill="none"/><path d="M86 16 Q96 12 106 16" stroke="#e8d6a8" stroke-width="1.6" fill="none" opacity=".8"/>';
 HATS.plywak = '<path d="M70 42 Q69 18 94 15.5 Q118 16 120 37 Q105 28.5 88 30.5 Q76 32.5 72 44 Z" fill="#1e88e5"/><path d="M80 23 Q92 17 106 20" stroke="#90caf9" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="87.5" y="34.5" width="15" height="10.5" rx="5.2" fill="rgba(120,220,255,.5)" stroke="#0d47a1" stroke-width="1.9"/><path d="M87.5 39.5 L72 37.5" stroke="#0d47a1" stroke-width="2.1"/>';
@@ -41,7 +41,7 @@ HATS.profesor = '<path d="M80 27 L80 34 Q95 39 110 34 L110 27 Z" fill="#37474f"/
 EXTRA.robot = '<rect x="63" y="55" width="15" height="24" rx="3" fill="#263238"/><rect x="65" y="58" width="11" height="17" rx="1.5" fill="#3ddc84"/><path d="M67.5 63 q3 -3 6 0" stroke="#1b5e20" stroke-width="1.2" fill="none"/><circle cx="68.3" cy="66" r=".9" fill="#1b5e20"/><circle cx="72.7" cy="66" r=".9" fill="#1b5e20"/>';
 EXTRA.mechanik = '<g transform="rotate(-35 72 66)"><rect x="69.5" y="58" width="5" height="22" rx="2" fill="#90a4ae" stroke="#546e7a" stroke-width="1"/><path d="M66 58 a6 6 0 1 1 12 0 l-3 0 l0 3.5 l-6 0 l0 -3.5 Z" fill="#90a4ae" stroke="#546e7a" stroke-width="1"/></g>';
 EXTRA.profesor = '<g transform="rotate(-8 74 68)"><rect x="61" y="59" width="24" height="17" rx="1.5" fill="#6d4c41"/><rect x="63" y="61" width="20" height="13" fill="#fff8e1"/><path d="M73 61 v13" stroke="#6d4c41" stroke-width="1"/><path d="M65 64.5 h6 M65 67.5 h6 M75 64.5 h6 M75 67.5 h5" stroke="#a1887f" stroke-width=".9"/></g>';
-// klimaty KapiPasta - Bazy Danych (przygody: Bibliotekarz, Recepcjonista, Skryba)
+// klimaty CappyPasta - Bazy Danych (przygody: Bibliotekarz, Recepcjonista, Skryba)
 // bibliotekarz: ołówek za uchem i okulary-połówki na łańcuszku; w łapkach stos książek z zakładką
 HATS.bibliotekarz = '<g transform="rotate(-28 82 20)"><rect x="66" y="17.5" width="30" height="4.6" rx="1" fill="#f9c74f" stroke="#b07d12" stroke-width=".8"/><rect x="63" y="17.5" width="4" height="4.6" rx="1.2" fill="#f28482"/><rect x="66.5" y="17.5" width="2" height="4.6" fill="#b0bec5"/><path d="M96 17.5 L101 19.8 L96 22.1 Z" fill="#f4d6a8"/><path d="M99.4 19 L101 19.8 L99.4 20.6 Z" fill="#2b2f36"/></g>'
   + '<path d="M89 41.5 Q89 46.5 94.5 46.5 Q100 46.5 100.5 41.5 Z" fill="rgba(200,230,255,.3)" stroke="#6d4c41" stroke-width="1.6" stroke-linejoin="round"/><path d="M100.5 41.5 L108 40.5" stroke="#6d4c41" stroke-width="1.5"/><path d="M89 41.5 L83 39" stroke="#6d4c41" stroke-width="1.4"/>'
@@ -164,7 +164,7 @@ function renderScene(sc, ex) {
   }
   return '';
 }
-// klimaty KapiPasta - PHP (przygody: Muzyk, Meteorolog, Sędzia)
+// klimaty CappyPasta - PHP (przygody: Muzyk, Meteorolog, Sędzia)
 // muzyk: słuchawki z nutką; w łapkach skrzypce ze smyczkiem
 HATS.muzyk = '<path d="M73 40 Q73 17 94 16 Q113 16 115 30" stroke="#263238" stroke-width="3.6" fill="none" stroke-linecap="round"/><rect x="67" y="33" width="10" height="15" rx="4" fill="#e53935" stroke="#8e1b1b" stroke-width="1"/><rect x="69.5" y="36" width="5" height="9" rx="2" fill="#ff8a80" opacity=".6"/>'
   + '<g fill="#5e35b1"><ellipse cx="121" cy="9" rx="3.2" ry="2.4" transform="rotate(-20 121 9)"/><path d="M123.6 8 V-4 L130 -2 V1 L125 -0.5 V8 Z"/></g>';

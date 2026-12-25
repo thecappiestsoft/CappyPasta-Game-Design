@@ -1,4 +1,4 @@
-// Wspólne pomocniki treści KapiPasta - Game Design (ładowane przez tools/build.js w kontekście vm).
+// Wspólne pomocniki treści CappyPasta - Game Design (ładowane przez tools/build.js w kontekście vm).
 // Teksty: T('po polsku', 'in English'). Każde zadanie: pierwszy argument l = poziom 1–3 (Odkrywca / Praktyk / Mistrz).
 //
 // Typy zadań:

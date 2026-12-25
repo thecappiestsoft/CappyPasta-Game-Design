@@ -1,4 +1,4 @@
-/* ===== KapiPasta - Game Design: teksty tej aplikacji (przygody, wstęp, typy zadań, wskazówki) ===== */
+/* ===== CappyPasta - Game Design: teksty tej aplikacji (przygody, wstęp, typy zadań, wskazówki) ===== */
 Object.assign(WORDS, {
   archeolog: { pl: { ch: 'Wykopalisko', les: 'Warstwa', lv: ['Praktykant', 'Kopacz', 'Mistrz pędzelka', 'Dokumentalista', 'Archeolog', 'Kierownik wykopalisk', 'Odkrywca grobowców', 'Kustosz', 'Profesor', 'Złoty Artefakt Gier'] },
                en: { ch: 'Dig site', les: 'Layer', lv: ['Intern', 'Digger', 'Brush master', 'Recorder', 'Archaeologist', 'Excavation lead', 'Tomb finder', 'Curator', 'Professor', 'Golden Artefact of Games'] } },
@@ -14,7 +14,7 @@ Object.assign(UI.pl, {
   th_astronauta: 'Astronauta', th_astronautad: 'Misja Kapi – stacja kosmiczna, symulatory lotu i projektowanie gier w zerowej grawitacji',
   th_cukiernik: 'Cukiernik', th_cukiernikd: 'Cukiernia Kapi – gra jak tort: przepis (GDD), składniki (mechaniki) i dekoracje (juice)',
   st1: 'Odkrywca', st1d: 'Pierwsze kroki w gamedevie', st2: 'Praktyk', st2d: 'Uczeń – przyszły twórca gier', st3: 'Mistrz', st3d: 'Pełny kurs z zadaniami projektowymi',
-  badCode: 'To nie jest poprawny plik postępu KapiPasta - Game Design albo został zmieniony.',
+  badCode: 'To nie jest poprawny plik postępu CappyPasta - Game Design albo został zmieniony.',
   sandbox: 'Warsztat projektanta', sandboxD: 'One-pager GDD, losowanie game jamu, kalkulator balansu i laboratorium dem',
   sbDescA: 'Narzędzia projektanta gier: zapisz pomysł na grę, wylosuj temat game jamu, policz balans i pobaw się demami z lekcji.',
   run: 'Sprawdź', runTests: 'Sprawdź', courseNow: 'Kurs: {c}', chooseCourse: 'Twój poziom',
@@ -39,7 +39,7 @@ Object.assign(UI.en, {
   th_astronauta: 'Astronaut', th_astronautad: 'Kapi’s mission – a space station, flight simulators and game design in zero gravity',
   th_cukiernik: 'Pastry chef', th_cukiernikd: 'Kapi’s bakery – a game is like a cake: the recipe (GDD), ingredients (mechanics) and decorations (juice)',
   st1: 'Explorer', st1d: 'First steps in game dev', st2: 'Practitioner', st2d: 'Student – future game maker', st3: 'Master', st3d: 'The full course with design tasks',
-  badCode: 'This is not a valid KapiPasta - Game Design progress file or it has been changed.',
+  badCode: 'This is not a valid CappyPasta - Game Design progress file or it has been changed.',
   sandbox: 'Designer’s workshop', sandboxD: 'GDD one-pager, game jam roller, balance calculator and the demo lab',
   sbDescA: 'Game designer tools: save a game idea, roll a game jam theme, calculate balance and play with lesson demos.',
   run: 'Check', runTests: 'Check', courseNow: 'Course: {c}', chooseCourse: 'Your level',

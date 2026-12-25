@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ===== KapiPasta - Game Design: budowanie kursu =====
+/* ===== CappyPasta - Game Design: budowanie kursu =====
    1) wczytuje js/config.js i treść: content/_common.js + content/<kurs>/NN_*.js,
    2) tworzy wersje PL i EN (teksty T()),
    3) sprawdza każde zadanie (poprawne odpowiedzi, duplikaty, liczba zadań, poziomy, puste teksty, demo w teorii),

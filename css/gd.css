@@ -12,7 +12,7 @@
 .ide-pma.dark .vstool{background:linear-gradient(#221e33,#1c192b);border-bottom-color:#0d0b14}
 .ide-pma .vt-run{background:#ede7ff;border:1px solid #7c4dff;color:#4527a0;font-weight:700}
 .ide-pma.dark .vt-run{background:#2d2350;color:#e0d6ff;border-color:#7c4dff}
-/* ===== KapiPasta - Game Design: style lekcji, typów zadań, dem i Warsztatu ===== */
+/* ===== CappyPasta - Game Design: style lekcji, typów zadań, dem i Warsztatu ===== */
 :root { --gd1: #7c4dff; --gd2: #ff7043; --gd3: #29b6f6; --gd4: #66bb6a; --gd5: #ffca28; }
 .small { font-size: 13px; }
 .readme.gd h2 { margin-top: 26px; display: flex; align-items: center; gap: 8px; }
