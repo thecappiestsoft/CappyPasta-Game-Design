@@ -20,9 +20,14 @@ window.LAB = {
   L(pl, en) { return LAB.pl() ? pl : en; },
   col(v, d) { const s = getComputedStyle(document.body).getPropertyValue(v).trim(); return s || d; },
   canvas(el, w, h) {
-    const c = document.createElement('canvas'); c.className = 'gd-cv'; c.style.aspectRatio = w + '/' + h; el.appendChild(c);
+    const c = document.createElement('canvas'); c.className = 'gd-cv'; c.setAttribute('role', 'img'); const D = LAB[el.closest('[data-demo]') ? el.closest('[data-demo]').dataset.demo : '']; c.setAttribute('aria-label', D && D.name ? LAB.t(D.name) : LAB.L('Rysunek', 'Drawing')); c.style.aspectRatio = w + '/' + h; el.appendChild(c);
     const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = w * dpr; c.height = h * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr); g.W = w; g.H = h; c.g = g; return c;
   },
+  // opis rysunku dla czytnika ekranu i komunikat na głos
+  opis(c, t) { if (c.getAttribute('aria-label') !== t) c.setAttribute('aria-label', t); },
+  powiedz(t) { const e = document.getElementById('a11y-polite'); if (e) e.textContent = t; },
+  // rysunek obsługiwany z klawiatury: on(klawisz) zwraca true, gdy klawisz coś zrobił
+  klaw(c, on, rola) { c.tabIndex = 0; c.setAttribute('role', rola || 'application'); c.addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey) return; if (on(e.key === 'Enter' ? ' ' : e.key, e)) { e.preventDefault(); e.stopPropagation(); } }); c.addEventListener('focus', () => on('')); c.addEventListener('blur', () => on('')); },
   // suwak: zwraca obiekt { el, get v }
   slider(el, label, min, max, step, val, fmt, on) {
     const w = document.createElement('label'); w.className = 'gd-sl';
@@ -55,6 +60,7 @@ LAB.dice = { ico: '🎲', name: { pl: 'Rzuty kośćmi – rozkład wyników', en
     const max = Math.max(1, ...Object.values(st.counts));
     g.strokeStyle = LAB.col('--line', '#ccc'); g.beginPath(); g.moveTo(20, H - 26); g.lineTo(W - 20, H - 26); g.stroke();
     for (let s = lo; s <= hi; s++) { const v = st.counts[s] || 0; const h = (H - 50) * v / max; const x = 20 + (s - lo) * bw; g.fillStyle = '#7c4dff'; g.fillRect(x + 2, H - 26 - h, bw - 4, h); g.fillStyle = LAB.col('--muted', '#888'); g.font = '11px Inter, sans-serif'; g.textAlign = 'center'; g.fillText(s, x + bw / 2, H - 10); if (st.total) { g.fillStyle = LAB.col('--text', '#222'); g.fillText(Math.round(v / st.total * 100) + '%', x + bw / 2, H - 30 - h); } }
+    LAB.opis(c, LAB.L('Wykres słupkowy: ile razy wypadła każda suma. ', 'Bar chart: how many times each sum came up. ') + Array.from({ length: nb }, (_, i) => `${lo + i}: ${st.counts[lo + i] || 0}`).join('; ') + '.');
     top.innerHTML = st.last.length ? st.last.map(d => '⚀⚁⚂⚃⚄⚅'[d - 1]).join(' ') + ` = <b>${st.last.reduce((a, b) => a + b, 0)}</b>` : LAB.L('Rzuć kośćmi!', 'Roll the dice!');
     const mean = st.total ? Object.entries(st.counts).reduce((a, [k, v]) => a + k * v, 0) / st.total : 0;
     info.innerHTML = `${LAB.L('Rzutów', 'Rolls')}: <b>${st.total}</b> · ${LAB.L('średnia', 'mean')}: <b>${mean.toFixed(2)}</b> · ${st.n === 1 ? LAB.L('1k6: każdy wynik równie prawdopodobny (rozkład płaski).', '1d6: every result equally likely (flat).') : LAB.L(`${st.n}k6: wyniki środkowe są najczęstsze (krzywa dzwonowa) – łatwiej przewidzieć wynik.`, `${st.n}d6: middle results are most common (bell curve) – more predictable.`)}`;
@@ -75,6 +81,8 @@ LAB.juice = { ico: '✨', name: { pl: 'Game feel – dodaj „soku” (juice)', 
     if (Math.hypot(x - tx, y - ty) < 30) { score += 10; if (st.shake) sh = 10; if (st.squash) sq = 1; if (st.stop) freeze = .08; if (st.sound) LAB.tone(520, 1040, .12, 'square', .08); if (st.part) for (let i = 0; i < 22; i++) { const a = Math.random() * 6.28, s = 60 + Math.random() * 200; parts.push({ x: tx, y: ty, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: .6 }); } if (st.pop) pops.push({ x: tx, y: ty, l: 1 }); vx *= -1.05; vy *= 1.05; }
     else if (st.sound) LAB.tone(200, 120, .08, 'sine', .05);
   });
+  LAB.opis(c, LAB.L('Pomarańcza lata po planszy. Spacja trafia w nią, a włączone efekty pokazują się i grają.', 'An orange flies around the board. Space hits it, and the enabled effects play.'));
+  LAB.klaw(c, k => { if (k !== ' ') return false; const r = c.getBoundingClientRect(); c.dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + tx / g.W * r.width, clientY: r.top + ty / g.H * r.height })); LAB.powiedz(LAB.L('Punkty: ', 'Score: ') + score); return true; }, 'button');
   LAB.loop(c, dt => {
     if (freeze > 0) { freeze -= dt; return; }
     tx += vx * dt; ty += vy * dt; if (tx < 30 || tx > g.W - 30) vx *= -1; if (ty < 30 || ty > g.H - 30) vy *= -1; tx = Math.max(30, Math.min(g.W - 30, tx)); ty = Math.max(30, Math.min(g.H - 30, ty));
@@ -117,6 +125,7 @@ LAB.curve = { ico: '📈', name: { pl: 'Krzywa doświadczenia (XP)', en: 'Experi
     g.clearRect(0, 0, g.W, g.H); g.strokeStyle = LAB.col('--line', '#ccc'); g.beginPath(); g.moveTo(40, 10); g.lineTo(40, g.H - 24); g.lineTo(g.W - 10, g.H - 24); g.stroke();
     g.strokeStyle = '#7c4dff'; g.lineWidth = 3; g.beginPath(); pts.forEach((v, i) => { const x = 40 + i * (g.W - 60) / (N - 1), y = g.H - 24 - (g.H - 40) * v / max; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.lineWidth = 1;
     g.fillStyle = LAB.col('--muted', '#888'); g.font = '11px Inter, sans-serif'; g.textAlign = 'center'; [1, 5, 10, 15, 20].forEach(lv => g.fillText('Lv ' + lv, 40 + (lv - 1) * (g.W - 60) / (N - 1), g.H - 8));
+    LAB.opis(c, LAB.L('Wykres łącznego doświadczenia. ', 'Chart of total experience. ') + [1, 5, 10, 15, 20].map(l => `${LAB.L('poziom', 'level')} ${l}: ${need(l)} XP`).join('; ') + '.');
     out.innerHTML = `${LAB.L('Łącznie XP na poziom', 'Total XP for level')} 5: <b>${need(5)}</b> · 10: <b>${need(10)}</b> · 20: <b>${need(20).toLocaleString()}</b><br><small>${st.kind === 'lin' ? LAB.L('Liniowa: każdy poziom kosztuje tyle samo – szybko robi się nudno, bo nagrody rosną szybciej niż wysiłek.', 'Linear: every level costs the same – it gets boring as rewards outgrow the effort.') : st.kind === 'pow' ? LAB.L('Potęgowa: koszt rośnie umiarkowanie – najczęstszy wybór w RPG.', 'Power: costs grow moderately – the most common RPG choice.') : LAB.L('Wykładnicza: koszt eksploduje – dobra dla gier idle i bardzo długiej rozgrywki.', 'Exponential: costs explode – fits idle games and very long play.')}</small>`;
   }
   draw();
@@ -134,6 +143,7 @@ LAB.economy = { ico: '💰', name: { pl: 'Ekonomia – źródła i ujścia (fauc
     const max = Math.max(100, ...pts); g.clearRect(0, 0, g.W, g.H); g.strokeStyle = LAB.col('--line', '#ccc'); g.beginPath(); g.moveTo(40, 10); g.lineTo(40, g.H - 22); g.lineTo(g.W - 10, g.H - 22); g.stroke();
     g.strokeStyle = '#ffb300'; g.lineWidth = 3; g.beginPath(); pts.forEach((v, i) => { const x = 40 + i * (g.W - 50) / 60, y = g.H - 22 - (g.H - 34) * v / max; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.lineWidth = 1;
     g.fillStyle = LAB.col('--muted', '#888'); g.font = '11px Inter, sans-serif'; g.fillText(LAB.L('dzień', 'day') + ' 60', g.W - 60, g.H - 6); g.fillText(Math.round(max) + ' 🪙', 2, 18);
+    LAB.opis(c, LAB.L('Wykres majątku gracza przez 60 dni. ', 'Chart of the player’s wealth over 60 days. ') + [0, 15, 30, 45, 60].map(d => `${LAB.L('dzień', 'day')} ${d}: ${Math.round(pts[d])}`).join('; ') + '.');
     const net = inc.v + drop.v - sink.v; const end = pts[60];
     out.innerHTML = `${LAB.L('Bilans dzienny przed zakupami', 'Daily balance before shopping')}: <b>${net >= 0 ? '+' : ''}${net}</b> · ${LAB.L('po 60 dniach', 'after 60 days')}: <b>${Math.round(end)}</b> 🪙<br><small>${end <= 0 ? LAB.L('😟 Gracze bankrutują – za dużo ujść.', '😟 Players go broke – too many sinks.') : shop.v === 0 && net > 0 ? LAB.L('📈 Waluta rośnie bez końca – inflacja: nagrody tracą wartość.', '📈 Currency grows forever – inflation: rewards lose value.') : LAB.L('⚖️ Majątek się stabilizuje – źródła i ujścia są w równowadze.', '⚖️ Wealth stabilises – faucets and sinks are in balance.')}</small>`;
   }
@@ -154,7 +164,7 @@ LAB.flow = { ico: '🌊', name: { pl: 'Kanał flow – wyzwanie a umiejętności
     g.fillStyle = LAB.col('--text', '#222'); g.font = '700 13px Inter, sans-serif'; g.fillText(LAB.L('LĘK / FRUSTRACJA', 'ANXIETY'), X(5), Y(90)); g.fillText('FLOW', X(52), Y(55)); g.fillText(LAB.L('NUDA', 'BOREDOM'), X(70), Y(12));
     g.font = '11px Inter, sans-serif'; g.fillStyle = LAB.col('--muted', '#888'); g.fillText(LAB.L('umiejętności →', 'skill →'), W - 110, H - 10); g.save(); g.translate(14, 120); g.rotate(-Math.PI / 2); g.fillText(LAB.L('wyzwanie →', 'challenge →'), 0, 0); g.restore();
     LAB.capy(g, X(sk.v), Y(ch.v), .9);
-    const d = ch.v - sk.v; out.innerHTML = d > 20 ? LAB.L('😰 Za trudno – gracz się frustruje i porzuca grę. Dodaj samouczek, łatwiejszy poziom albo nagrodę za próbę.', '😰 Too hard – the player gets frustrated and quits. Add a tutorial, an easier level or a reward for trying.') : d < -20 ? LAB.L('🥱 Za łatwo – nuda. Podnieś poprzeczkę, dodaj nową mechanikę albo wyzwanie opcjonalne.', '🥱 Too easy – boredom. Raise the bar, add a new mechanic or an optional challenge.') : LAB.L('😄 Flow! Wyzwanie pasuje do umiejętności – gracz traci poczucie czasu.', '😄 Flow! The challenge matches the skill – the player loses track of time.');
+    const d = ch.v - sk.v; LAB.opis(c, LAB.L(`Wykres z trzema polami: lęk, flow i nuda. Kapi stoi w polu: ${d > 20 ? 'lęk' : d < -20 ? 'nuda' : 'flow'}. Umiejętności ${sk.v}, wyzwanie ${ch.v}.`, `Chart with three areas: anxiety, flow and boredom. Kapi stands in: ${d > 20 ? 'anxiety' : d < -20 ? 'boredom' : 'flow'}. Skill ${sk.v}, challenge ${ch.v}.`)); out.innerHTML = d > 20 ? LAB.L('😰 Za trudno – gracz się frustruje i porzuca grę. Dodaj samouczek, łatwiejszy poziom albo nagrodę za próbę.', '😰 Too hard – the player gets frustrated and quits. Add a tutorial, an easier level or a reward for trying.') : d < -20 ? LAB.L('🥱 Za łatwo – nuda. Podnieś poprzeczkę, dodaj nową mechanikę albo wyzwanie opcjonalne.', '🥱 Too easy – boredom. Raise the bar, add a new mechanic or an optional challenge.') : LAB.L('😄 Flow! Wyzwanie pasuje do umiejętności – gracz traci poczucie czasu.', '😄 Flow! The challenge matches the skill – the player loses track of time.');
   }
   draw();
 } };
@@ -170,7 +180,7 @@ LAB.jump = { ico: '🦘', name: { pl: 'Fizyka skoku', en: 'Jump physics' }, moun
   let y = 0, vy = 0, hold = false, x = 60, trail = [];
   const ground = () => y >= 0 && vy >= 0;
   const press = () => { if (ground()) { vy = -jv.v; hold = true; trail = []; LAB.tone(300, 600, .1, 'square', .05); } };
-  c.addEventListener('pointerdown', press); c.addEventListener('pointerup', () => hold = false); c.tabIndex = 0;
+  c.addEventListener('pointerdown', press); c.addEventListener('pointerup', () => hold = false); c.tabIndex = 0; c.setAttribute('role', 'button');
   c.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) press(); } }); c.addEventListener('keyup', e => { if (e.code === 'Space') hold = false; });
   LAB.loop(c, dt => {
     let gg = gv.v; if (vy > 0) gg *= fall.v; if (vy < 0 && !hold && st.cut) gg *= 2.5;
@@ -181,6 +191,7 @@ LAB.jump = { ico: '🦘', name: { pl: 'Fizyka skoku', en: 'Jump physics' }, moun
     g.strokeStyle = 'rgba(124,77,255,.5)'; g.setLineDash([4, 4]); g.beginPath(); trail.forEach(([a, b], i) => i ? g.lineTo(a, G + b) : g.moveTo(a, G + b)); g.stroke(); g.setLineDash([]);
     const sq = ground() ? 1 : 1 + Math.min(.3, Math.abs(vy) / 3000);
     g.save(); g.translate(x, G + y); g.scale(1 / sq, sq); LAB.capy(g, 0, 0, 1); g.restore();
+    LAB.opis(c, LAB.L(`Kapi biegnie po trawie i skacze. Spacja: skok. Najwyżej ${Math.round(jv.v * jv.v / (2 * gv.v))} px, czas w górę ${(jv.v / gv.v).toFixed(2)} s.`, `Kapi runs on the grass and jumps. Space: jump. At most ${Math.round(jv.v * jv.v / (2 * gv.v))} px high, rise time ${(jv.v / gv.v).toFixed(2)} s.`));
     const h = jv.v * jv.v / (2 * gv.v), t = 2 * jv.v / gv.v;
     g.fillStyle = LAB.col('--text', '#222'); g.font = '12px Inter, sans-serif'; g.fillText(LAB.L(`maks. wysokość ≈ ${Math.round(h)} px · czas w górę ≈ ${(jv.v / gv.v).toFixed(2)} s`, `max height ≈ ${Math.round(h)} px · rise time ≈ ${(jv.v / gv.v).toFixed(2)} s`), 12, 20);
   });
@@ -194,6 +205,7 @@ LAB.easing = { ico: '🎞️', name: { pl: 'Animacja – krzywe ruchu (easing)',
   LAB.toggles(el, [['ant', LAB.L('wyprzedzenie (anticipation)', 'anticipation')], ['sq', LAB.L('rozciąganie i zgniatanie', 'squash & stretch')]], st);
   const c = LAB.canvas(el, 640, 200); const g = c.g;
   LAB.loop(c, dt => {
+    LAB.opis(c, LAB.L('Piłka jedzie od lewej do prawej. ', 'A ball moves from left to right. ') + LAB.t({ linear: { pl: 'Cały czas tą samą prędkością.', en: 'At a constant speed.' }, 'ease-in': { pl: 'Rusza powoli i przyspiesza.', en: 'It starts slowly and speeds up.' }, 'ease-out': { pl: 'Rusza szybko i zwalnia.', en: 'It starts fast and slows down.' }, 'ease-in-out': { pl: 'Rusza powoli, w środku jest najszybsza, na końcu zwalnia.', en: 'It starts slowly, is fastest in the middle and slows down at the end.' }, bounce: { pl: 'Na końcu kilka razy się odbija.', en: 'It bounces a few times at the end.' } }[st.e] || { pl: st.e, en: st.e }) + (st.ant ? LAB.L(' Najpierw cofa się odrobinę.', ' First it moves back a little.') : '') + (st.sq ? LAB.L(' W ruchu się rozciąga.', ' It stretches while moving.') : ''));
     st.t += dt / 1.6; if (st.t > 1.5) st.t = 0; const tt = Math.min(1, st.t);
     let p = E[st.e](tt); if (st.ant) { const a = .18; p = tt < a ? -0.12 * Math.sin(tt / a * Math.PI) : E[st.e]((tt - a) / (1 - a)); }
     const x0 = 60, x1 = g.W - 60, x = x0 + (x1 - x0) * p;
@@ -226,7 +238,10 @@ LAB.fsm = { ico: '🤖', name: { pl: 'AI przeciwnika – maszyna stanów', en: '
   const P = { x: 80, y: 220 }; const E = { x: 400, y: 140, s: 'patrol', wp: 0, t: 0 }; const WP = [[300, 80], [560, 80], [560, 220], [300, 220]];
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); P.x = (e.clientX - r.left) / r.width * g.W; P.y = (e.clientY - r.top) / r.height * g.H; });
   const names = LAB.pl() ? { patrol: 'Patrol', chase: 'Pościg', attack: 'Atak', ret: 'Powrót', search: 'Szukanie' } : { patrol: 'Patrol', chase: 'Chase', attack: 'Attack', ret: 'Return', search: 'Search' };
+  let byl = '';
+  LAB.klaw(c, k => { const q = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[k]; if (!q) return false; P.x = Math.max(10, Math.min(g.W - 10, P.x + q[0])); P.y = Math.max(40, Math.min(g.H - 10, P.y + q[1])); return true; });
   LAB.loop(c, dt => {
+    if (E.s !== byl) { byl = E.s; LAB.opis(c, LAB.L(`Kapi i przeciwnik na planszy. Strzałki przesuwają Kapi. Stan przeciwnika: ${names[E.s]}.`, `Kapi and an enemy on a board. Arrows move Kapi. Enemy state: ${names[E.s]}.`)); if (document.activeElement === c) LAB.powiedz(names[E.s]); }
     const d = Math.hypot(P.x - E.x, P.y - E.y); const mv = (tx, ty, s) => { const dx = tx - E.x, dy = ty - E.y, l = Math.hypot(dx, dy) || 1; E.x += dx / l * Math.min(l, s * dt); E.y += dy / l * Math.min(l, s * dt); return l; };
     if (E.s === 'patrol') { if (mv(...WP[E.wp], 60) < 3) E.wp = (E.wp + 1) % WP.length; if (d < sight.v) { E.s = 'chase'; LAB.tone(800, 400, .15, 'sawtooth', .04); } }
     else if (E.s === 'chase') { mv(P.x, P.y, spd.v); if (d < 26) E.s = 'attack'; else if (d > sight.v * 1.4) { E.s = 'search'; E.t = 1.5; } }
@@ -241,7 +256,7 @@ LAB.fsm = { ico: '🤖', name: { pl: 'AI przeciwnika – maszyna stanów', en: '
     LAB.capy(g, P.x, P.y, .8); g.textAlign = 'left';
     g.font = '700 12px Inter, sans-serif'; let x = 10; Object.keys(names).forEach(k => { g.fillStyle = k === E.s ? { patrol: '#66bb6a', chase: '#ffa726', attack: '#ef5350', search: '#ab47bc', ret: '#42a5f5' }[k] : LAB.col('--line', '#ccc'); g.fillRect(x, 8, 82, 22); g.fillStyle = k === E.s ? '#fff' : LAB.col('--muted', '#888'); g.fillText(names[k], x + 8, 23); x += 88; });
   });
-  out.innerHTML = LAB.L('Poruszaj myszką (kapibarą). Przeciwnik patroluje, a gdy Cię zobaczy – goni, atakuje, szuka i wraca na trasę.', 'Move the mouse (the capybara). The enemy patrols; when it sees you it chases, attacks, searches and returns to its route.');
+  out.innerHTML = LAB.L('Poruszaj myszką albo strzałkami (kapibarą). Przeciwnik patroluje, a gdy Cię zobaczy – goni, atakuje, szuka i wraca na trasę.', 'Move the mouse or use the arrow keys (the capybara). The enemy patrols; when it sees you it chases, attacks, searches and returns to its route.');
 } };
 
 /* 🧱 Whiteboxing: edytor poziomu na siatce */
@@ -254,6 +269,8 @@ LAB.grid = { ico: '🧱', name: { pl: 'Whitebox – szkic poziomu na siatce', en
   Object.keys(names).forEach(k => { const b = document.createElement('button'); b.className = 'btn sm gd-tool'; b.innerHTML = `<i style="background:${T[k] || 'transparent'}"></i>${names[k]}`; b.onclick = () => { tool = k; bar.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); }; if (k === tool) b.classList.add('on'); bar.appendChild(b); });
   const c = LAB.canvas(el, Wd * cs, Hd * cs); const g = c.g; const out = LAB.out(el);
   let down = false; const paint = e => { const r = c.getBoundingClientRect(); const x = Math.floor((e.clientX - r.left) / r.width * Wd), y = Math.floor((e.clientY - r.top) / r.height * Hd); if (x < 0 || y < 0 || x >= Wd || y >= Hd) return; if (tool === 's' || tool === 'g') m.forEach(row => row.forEach((v, i) => { if (v === tool) row[i] = 'f'; })); m[y][x] = tool; draw(); };
+  let kx = 1, ky = 4, kf = false; const pole = (x, y) => names[m[y][x]];
+  LAB.klaw(c, k => { kf = document.activeElement === c; const q = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; if (q) { kx = Math.max(0, Math.min(Wd - 1, kx + q[0])); ky = Math.max(0, Math.min(Hd - 1, ky + q[1])); } else if (k === ' ') { const r = c.getBoundingClientRect(); paint({ clientX: r.left + (kx + .5) / Wd * r.width, clientY: r.top + (ky + .5) / Hd * r.height }); } draw(); if (q || k === ' ') LAB.powiedz(`${LAB.L('kolumna', 'column')} ${kx + 1}, ${LAB.L('wiersz', 'row')} ${ky + 1}: ${pole(kx, ky)}`); return !!q || k === ' '; });
   c.addEventListener('pointerdown', e => { down = true; paint(e); }); c.addEventListener('pointermove', e => { if (down) paint(e); }); window.addEventListener('pointerup', () => down = false);
   LAB.btns(el, [['▶ ' + LAB.L('Testuj poziom', 'Playtest the level'), test, 'pri'], ['🗑 ' + LAB.L('Wyczyść', 'Clear'), () => { m = m.map((row, y) => row.map((v, x) => (x === 0 || y === 0 || x === Wd - 1 || y === Hd - 1) ? 'w' : 'f')); draw(); }]]);
   let path = [];
@@ -273,6 +290,8 @@ LAB.grid = { ico: '🧱', name: { pl: 'Whitebox – szkic poziomu na siatce', en
     g.clearRect(0, 0, g.W, g.H); g.fillStyle = LAB.col('--editor', '#fafafa'); g.fillRect(0, 0, g.W, g.H);
     for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) { const v = m[y][x]; g.strokeStyle = LAB.col('--line', '#ddd'); g.strokeRect(x * cs, y * cs, cs, cs); if (T[v]) { g.fillStyle = T[v]; v === 'w' ? g.fillRect(x * cs + 1, y * cs + 1, cs - 2, cs - 2) : (g.beginPath(), g.arc(x * cs + cs / 2, y * cs + cs / 2, cs / 3, 0, 6.28), g.fill()); } const lab = { s: 'S', g: 'G', e: '👾', c: '🪙', k: '🔑', d: '🚪' }[v]; if (lab) { g.font = '16px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(lab, x * cs + cs / 2, y * cs + cs / 2 + 6); } }
     g.fillStyle = 'rgba(124,77,255,.35)'; path.forEach(p => { const [x, y] = p.split(',').map(Number); g.fillRect(x * cs + 12, y * cs + 12, cs - 24, cs - 24); });
+    if (kf) { g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeRect(kx * cs + 2, ky * cs + 2, cs - 4, cs - 4); g.lineWidth = 2; g.strokeStyle = '#1a1a1a'; g.strokeRect(kx * cs + 2, ky * cs + 2, cs - 4, cs - 4); g.lineWidth = 1; }
+    { const gdzie = []; m.forEach((r, y) => r.forEach((v, x) => { if (!'wf'.includes(v)) gdzie.push(`${names[v]}: ${LAB.L('kolumna', 'column')} ${x + 1}, ${LAB.L('wiersz', 'row')} ${y + 1}`); })); LAB.opis(c, LAB.L(`Siatka poziomu ${Wd} na ${Hd}. Strzałki: pole. Spacja: wstaw wybrany element (${names[tool]}). `, `Level grid ${Wd} by ${Hd}. Arrows: cell. Space: place the chosen item (${names[tool]}). `) + gdzie.join('; ') + '. ' + LAB.L('Ściany w wierszach: ', 'Walls by row: ') + m.map((r, y) => `${y + 1}: ${r.map((v, x) => (v === 'w' ? x + 1 : 0)).filter(Boolean).join(' ')}`).join('; ') + '.'); }
   }
   draw();
 } };
@@ -302,6 +321,7 @@ LAB.loops = { ico: '🔁', name: { pl: 'Pętle rozgrywki znanych gier', en: 'Cor
   LAB.btns(el, Object.keys(G).map(k => [k, () => { cur = k; }]));
   const cols = ['#7c4dff', '#ff7043', '#29b6f6', '#66bb6a', '#ffca28'];
   LAB.loop(c, (dt, now) => {
+    LAB.opis(c, `${cur}. ${LAB.L('Pętla rozgrywki', 'Core loop')}: ${G[cur].join(' → ')} → ${LAB.L('i znowu', 'and again')} ${G[cur][0]}.`);
     const it = G[cur], n = it.length, cx = 210, cy = 150, R = 105; g.clearRect(0, 0, g.W, g.H);
     g.strokeStyle = LAB.col('--line', '#ccc'); g.lineWidth = 8; g.beginPath(); g.arc(cx, cy, R, 0, 6.28); g.stroke(); g.lineWidth = 1;
     const a = now * 1.1; LAB.capy(g, cx + R * Math.cos(a), cy + R * Math.sin(a), .7);
@@ -336,18 +356,23 @@ LAB.sfx = { ico: '🔊', name: { pl: 'Generator efektów dźwiękowych', en: 'So
 /* 🖌️ Pixel art: mały edytor sprite'a */
 LAB.pixel = { ico: '🖌️', name: { pl: 'Pixel art – narysuj sprite 16×16', en: 'Pixel art – draw a 16×16 sprite' }, mount(el) {
   const N = 16, pal = ['#00000000', '#1f2937', '#8d6e63', '#a1887f', '#5d4037', '#ffffff', '#ef5350', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5', '#7c4dff'];
-  let col = 2; const px = Array.from({ length: N * N }, () => 0);
+  const kol = LAB.pl() ? ['gumka', 'grafitowy', 'brązowy', 'jasnobrązowy', 'ciemnobrązowy', 'biały', 'czerwony', 'pomarańczowy', 'żółty', 'zielony', 'niebieski', 'fioletowy'] : ['eraser', 'graphite', 'brown', 'light brown', 'dark brown', 'white', 'red', 'orange', 'yellow', 'green', 'blue', 'purple'];
+  let kx = 8, ky = 8, kf = false; let col = 2; const px = Array.from({ length: N * N }, () => 0);
   const seed = ['......2222......', '....22333322....', '...2333333332...', '..233313333332..', '..233333333332..', '..23333333333324', '..2222222222224.', '...2.2....2.2...'];
   seed.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') px[(y + 5) * N + x] = +ch === 1 ? 1 : ch === '4' ? 4 : ch === '3' ? 3 : 2; }));
   const bar = document.createElement('div'); bar.className = 'gd-row'; el.appendChild(bar);
-  pal.forEach((p, i) => { const b = document.createElement('button'); b.className = 'gd-sw' + (i === col ? ' on' : ''); b.style.background = i ? p : 'repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 50%/8px 8px'; b.title = i ? p : 'gumka / eraser'; b.onclick = () => { col = i; bar.querySelectorAll('.gd-sw').forEach(x => x.classList.remove('on')); b.classList.add('on'); }; bar.appendChild(b); });
+  pal.forEach((p, i) => { const b = document.createElement('button'); b.className = 'gd-sw' + (i === col ? ' on' : ''); b.style.background = i ? p : 'repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 50%/8px 8px'; b.title = i ? p : 'gumka / eraser'; b.setAttribute('aria-label', kol[i]); b.setAttribute('aria-pressed', String(i === col)); b.onclick = () => { col = i; bar.querySelectorAll('.gd-sw').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }; bar.appendChild(b); });
   const wrap = document.createElement('div'); wrap.className = 'gd-pixwrap'; el.appendChild(wrap);
   const c = LAB.canvas(wrap, 320, 320); const g = c.g; const prev = LAB.canvas(wrap, 64, 64); prev.classList.add('gd-prev'); const pg = prev.g;
   let down = false; const put = e => { const r = c.getBoundingClientRect(); const x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N); if (x >= 0 && y >= 0 && x < N && y < N) { px[y * N + x] = col; draw(); } };
+  prev.setAttribute('aria-label', LAB.L('Podgląd w małym rozmiarze', 'Small preview'));
+  LAB.klaw(c, k => { kf = document.activeElement === c; const q = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; if (q) { kx = Math.max(0, Math.min(N - 1, kx + q[0])); ky = Math.max(0, Math.min(N - 1, ky + q[1])); } else if (k === ' ') px[ky * N + kx] = col; draw(); if (q || k === ' ') LAB.powiedz(`${LAB.L('kolumna', 'column')} ${kx + 1}, ${LAB.L('wiersz', 'row')} ${ky + 1}: ${px[ky * N + kx] ? kol[px[ky * N + kx]] : LAB.L('puste', 'empty')}`); return !!q || k === ' '; });
   c.addEventListener('pointerdown', e => { down = true; put(e); }); c.addEventListener('pointermove', e => down && put(e)); window.addEventListener('pointerup', () => down = false);
   LAB.btns(el, [['🗑', () => { px.fill(0); draw(); }], ['⬇️ PNG', () => { const t = document.createElement('canvas'); t.width = t.height = N * 8; const tg = t.getContext('2d'); px.forEach((v, i) => { if (v) { tg.fillStyle = pal[v]; tg.fillRect(i % N * 8, Math.floor(i / N) * 8, 8, 8); } }); t.toBlob(b => { try { if (typeof saveFile === 'function' && typeof canSave === 'function' && canSave()) { const fr = new FileReader(); fr.onload = () => { const a = document.createElement('a'); a.href = fr.result; a.download = 'sprite.png'; a.click(); }; fr.readAsDataURL(b); } } catch (e) { } }); }]]);
   function draw() {
     g.clearRect(0, 0, 320, 320); const s = 320 / N; for (let i = 0; i < N * N; i++) { const x = i % N, y = Math.floor(i / N); g.fillStyle = (x + y) % 2 ? '#eeeeee' : '#ffffff'; g.fillRect(x * s, y * s, s, s); if (px[i]) { g.fillStyle = pal[px[i]]; g.fillRect(x * s, y * s, s, s); } }
+    if (kf) { g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeRect(kx * s + 1, ky * s + 1, s - 2, s - 2); g.lineWidth = 2; g.strokeStyle = '#1a1a1a'; g.strokeRect(kx * s + 1, ky * s + 1, s - 2, s - 2); g.lineWidth = 1; }
+    { const w = []; for (let y = 0; y < N; y++) { const r = px.slice(y * N, y * N + N), o = []; r.forEach((v, x) => { const l = o[o.length - 1]; if (v) { if (l && l[0] === v && l[2] === x) l[2]++; else o.push([v, x + 1, x + 1]); } }); if (o.length) w.push(`${y + 1}: ${o.map(([v, a, b]) => `${kol[v]} ${a === b ? a : a + '–' + b}`).join(', ')}`); } LAB.opis(c, LAB.L('Obrazek 16 na 16 pikseli. Strzałki: piksel. Spacja: maluj wybranym kolorem. Wiersze: ', 'A picture of 16 by 16 pixels. Arrows: pixel. Space: paint with the chosen colour. Rows: ') + (w.join('; ') || LAB.L('pusto', 'empty')) + '.'); }
     pg.clearRect(0, 0, 64, 64); px.forEach((v, i) => { if (v) { pg.fillStyle = pal[v]; pg.fillRect(i % N * 4, Math.floor(i / N) * 4, 4, 4); } });
   }
   draw();
@@ -394,6 +419,7 @@ LAB.screens = { ico: '📱', name: { pl: 'Jedna gra – różne ekrany', en: 'On
     if (cur !== 3) { g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(x0 + (cur === 1 ? w * .06 : 6), y0 + (cur === 1 ? h * .07 : 6), 90, 18); g.fillStyle = '#fff'; g.font = '11px Inter'; g.fillText('❤️❤️❤️ 🪙 12', x0 + (cur === 1 ? w * .06 : 6) + 6, y0 + (cur === 1 ? h * .07 : 6) + 13); }
     if (cur === 0) { g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(x0 + 40, y0 + h - 40, 26, 0, 6.28); g.arc(x0 + w - 40, y0 + h - 40, 22, 0, 6.28); g.fill(); }
     if (cur === 3) { g.fillStyle = '#fff'; g.font = '12px Inter'; g.fillText('⌚ ❤️❤️❤️', x0 + w * .55, y0 + h * .6); }
+    LAB.opis(c, `${n}, ${w} × ${h}. ` + LAB.L(['Pasek życia w lewym górnym rogu, na dole po bokach dwa duże przyciski dotykowe.', 'Żółta ramka pokazuje bezpieczny obszar, pasek życia jest w środku ramki.', 'Mały pasek życia w lewym górnym rogu, dużo wolnego miejsca.', 'Nie ma paska na ekranie. Życie widać na zegarku na ręce Kapi.'][cur], ['Health bar in the top left corner, two big touch buttons at the bottom on both sides.', 'A yellow frame shows the safe area, the health bar is inside the frame.', 'A small health bar in the top left corner, a lot of free space.', 'No bar on the screen. The health is on a watch on Kapi’s wrist.'][cur]));
     out.innerHTML = `<b>${ico} ${n}</b>: ${note}${cur === 1 ? LAB.L(' (żółta ramka = bezpieczny obszar ekranu).', ' (yellow frame = safe area).') : ''}`;
   }
   draw();
@@ -414,6 +440,7 @@ LAB.mesh = { ico: '🔷', name: { pl: 'Model 3D – wierzchołki, wielokąty, ci
   }
   build(); let a = 0;
   LAB.loop(c, dt => {
+    LAB.opis(c, LAB.L(`Bryła podobna do kuli. Trójkątów: ${F.length}. ${st.fill ? 'Ściany wypełnione' : 'Ściany puste'}, ${st.wire ? 'krawędzie widoczne' : 'krawędzie ukryte'}, ${st.fill && st.light ? 'jaśniejsza od strony światła' : 'bez światła'}, ${st.spin ? 'obraca się' : 'stoi'}.`, `A ball-like solid. Triangles: ${F.length}. ${st.fill ? 'Filled faces' : 'Empty faces'}, ${st.wire ? 'visible edges' : 'hidden edges'}, ${st.fill && st.light ? 'brighter on the lit side' : 'no light'}, ${st.spin ? 'rotating' : 'still'}.`));
     if (st.spin) a += dt * .6; const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(.5), sb = Math.sin(.5);
     const P = V.map(([x, y, z]) => { let X = x * ca + z * sa, Z = -x * sa + z * ca, Y = y * cb - Z * sb; Z = y * sb + Z * cb; return [X, Y, Z]; });
     g.clearRect(0, 0, g.W, g.H); const S = 110, cx = g.W / 2, cy = g.H / 2;
@@ -437,6 +464,7 @@ LAB.shapes = { ico: '🔺', name: { pl: 'Język kształtów – projekt postaci'
     if (!st2.sil) { g.fillStyle = '#fff'; const ey = st.shape === 'triangle' ? y - 5 : y - 20; [[-18, ey], [18, ey]].forEach(([dx, yy]) => { g.beginPath(); st.shape === 'triangle' ? (g.moveTo(x + dx - 10, yy - 4), g.lineTo(x + dx + 10, yy + 2), g.lineTo(x + dx - 8, yy + 6)) : g.arc(x + dx, yy, st.shape === 'circle' ? 10 : 7, 0, 6.28); g.fill(); }); g.fillStyle = '#1f2937'; [[-18, ey], [18, ey]].forEach(([dx, yy]) => { g.beginPath(); g.arc(x + dx + (st.shape === 'triangle' ? 0 : 1), yy + 1, 3.5, 0, 6.28); g.fill(); }); }
     const D = LAB.pl() ? { circle: ['przyjazny', 'miękki', 'bezpieczny', 'zabawny'], square: ['silny', 'stabilny', 'godny zaufania', 'uparty'], triangle: ['niebezpieczny', 'dynamiczny', 'sprytny', 'agresywny'] } : { circle: ['friendly', 'soft', 'safe', 'playful'], square: ['strong', 'stable', 'trustworthy', 'stubborn'], triangle: ['dangerous', 'dynamic', 'cunning', 'aggressive'] };
     g.fillStyle = LAB.col('--text', '#222'); g.font = '700 15px Inter, sans-serif'; g.fillText(LAB.L('Gracz odczyta tę postać jako:', 'Players will read this character as:'), 290, 70); g.font = '14px Inter, sans-serif'; D[st.shape].forEach((w, i) => g.fillText('• ' + w, 300, 100 + i * 24));
+    LAB.opis(c, LAB.L(`Postać z kształtu: ${{ circle: 'koło', square: 'kwadrat', triangle: 'trójkąt' }[st.shape]}${st2.sil ? ', sama sylwetka' : ''}. Gracz odczyta ją jako: `, `A character built from a ${st.shape}${st2.sil ? ', silhouette only' : ''}. Players will read it as: `) + D[st.shape].join(', ') + '.');
     out.innerHTML = { circle: LAB.L('Koła: przyjaźni bohaterowie i maskotki (np. Kirby).', 'Circles: friendly heroes and mascots (e.g. Kirby).'), square: LAB.L('Kwadraty: siłacze, obrońcy, „ściany” w drużynie.', 'Squares: strongmen, defenders, team “walls”.'), triangle: LAB.L('Trójkąty: złoczyńcy, drapieżniki, postacie szybkie i ostre.', 'Triangles: villains, predators, fast and sharp characters.') }[st.shape] + (st2.sil ? LAB.L(' Dobra postać jest rozpoznawalna po samej sylwetce!', ' A good character is recognisable by silhouette alone!') : '');
   }
   draw();
