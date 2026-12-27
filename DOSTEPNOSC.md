@@ -20,6 +20,7 @@ Błędy WCAG w axe przed i po poprawkach: 2484 → 0. Liczone łącznie na wszys
 - [x] Dobra i zła odpowiedź mają znak ✔ albo ✘, nie tylko kolor (1.4.1)
 - [x] Słowa Kapi, wynik odpowiedzi i sprawdzania są ogłaszane (4.1.3)
 - [x] „Mniej ruchu” w Ustawieniach zatrzymuje animacje (2.2.2)
+- [x] Kroje pisma są w repozytorium (`fonts/`, licencja OFL), strona nie łączy się z Google Fonts
 
 ## Do zrobienia
 
@@ -28,7 +29,6 @@ Błędy WCAG w axe przed i po poprawkach: 2484 → 0. Liczone łącznie na wszys
 
 ## Znane ograniczenia
 
-- Kroje pisma są pobierane z Google Fonts, tak jak wcześniej. Bez sieci działają kroje systemowe.
 - Kapi, animowane scenki i rysunki w lekcjach są dodatkiem do tekstu. Czytnik nie opisuje ich krok po kroku.
 
 ## Zgłaszanie problemów
