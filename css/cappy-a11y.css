@@ -1,0 +1,82 @@
+/* cappy-a11y v1 – fragmenty ze wzorca WCAG dla aplikacji CappySoft (kopia lokalna) */
+
+/* Kolory policzone wzorem WCAG dla każdego motywu i trybu: co najmniej 4,5 : 1 na tłach aplikacji (1.4.3).
+   --accent-t to akcent jako tekst, --accent-b to akcent jako tło pod białym napisem. */
+body.archeolog.light.c-p1,
+body.astronauta.light.c-p1,
+body.cukiernik.light.c-p1,
+body.archeolog.light.c-p2,
+body.astronauta.light.c-p2,
+body.cukiernik.light.c-p2 { --ok: #2a6e3d; --bad: #a73d37; --warn: #7b5b18; --c-str: #097629; --c-com: #656565; --c-dec: #78670a; --gut: #63686f; --accent-t: #5e35b1; --accent-b: #5e35b1; }
+body.archeolog.dark.c-p1,
+body.astronauta.dark.c-p1,
+body.cukiernik.dark.c-p1,
+body.archeolog.dark.c-p2,
+body.astronauta.dark.c-p2,
+body.cukiernik.dark.c-p2 { --muted: #a7a0bd; --ok: #62b479; --bad: #ed8781; --accent-t: #b39ddb; --accent-b: #7d6e99; --gut: #8e959c; }
+.seg button.on{background-color:var(--accent-b)}
+.stripe button.on::before{background-color:var(--accent-b)}
+.bubble b{color:var(--accent-t)}
+.btn.pri{background-color:var(--accent-b)}
+.chip.acc{color:var(--accent-t)}
+.ccard b{color:var(--accent-t)}
+.pbtn{background-color:var(--accent-b)}
+.rowlbl{color:var(--accent-t)}
+.acc{color:var(--accent-t)}
+.badge-n{background-color:var(--accent-b)}
+.cls-arrow{color:var(--accent-t)}
+.obj-h{color:var(--accent-t)}
+.tag{color:var(--accent-t)}
+.bval{color:var(--accent-t)}
+.qop{color:var(--accent-t)}
+.kn{color:var(--accent-t)}
+.ap-bar .pbtn[data-pa="play"]{background-color:var(--accent-b)}
+
+/* Tylko dla czytników ekranu */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Link „Przejdź do treści” – widoczny po Tab */
+.skip-link { position: absolute; left: 0.5rem; top: -6rem; z-index: 1000; padding: 0.5rem 1rem; background: #8A5A2B; color: #FFFFFF; border-radius: 0.5rem; text-decoration: none; font-weight: 600; }
+.skip-link:focus { top: 0.5rem; }
+
+/* Fokus (2.4.7) */
+:focus-visible { outline: 3px solid var(--accent-t, var(--accent)) !important; outline-offset: 2px; }
+.code-body:focus-visible, pre:focus-visible, .tabs :focus-visible, .ftabs :focus-visible, .tree :focus-visible, .ln:focus-visible, .statusbar:focus-visible, .ed:focus-visible { outline-offset: -3px; }
+.statusbar:focus-visible, .titlebar :focus-visible { outline-color: currentColor !important; }
+[role=main]:focus, .task:focus, .modal:focus { outline: none !important; }
+
+/* Odpowiedzi: znak, a nie tylko kolor (1.4.1) */
+.opt.right, .opt.wrong { position: relative; padding-right: 34px; } .opt.right::after, .opt.wrong::after { content: "✔"; position: absolute; right: 12px; top: 8px; font-weight: 700; color: var(--ok); } .opt.wrong::after { content: "✘"; color: var(--bad); }
+.blank.badb { border-bottom-style: dashed; } .ln.wrong { text-decoration: line-through; } .code .ln.right { background: transparent !important; box-shadow: inset 4px 0 0 var(--ok); } .code .ln.wrong { background: transparent !important; box-shadow: inset 4px 0 0 var(--bad); }
+.badge.off { opacity: 1; } .badge.off .bi { opacity: .35; } .badge.off b { font-weight: 500; }
+.a11y-ed { font-size: 12.5px; margin: 0; padding: 4px 10px; }
+
+/* Cele kliknięcia co najmniej 24 px (2.5.8) */
+.tprog i { position: relative; } .tprog i::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
+button, [role=button]:not(.ln):not(.tprog i) { min-height: 24px; } button:not(.tab):not(.ftab) { min-width: 24px; }
+.code.bug .ln, .code.bug .gutter div { height: 24px; line-height: 24px; }
+
+/* Wąski ekran i zwiększone odstępy (1.4.10, 1.4.12) */
+@media (max-width: 820px) { .titlebar, .vstool, header.toolbar { flex-wrap: wrap; } header.toolbar { height: auto; max-width: 100vw; overflow: hidden; } .doc, .readme, .modal { overflow-wrap: anywhere; } #ide, .main-col, .workspace { min-width: 0; max-width: 100vw; } }
+
+/* „Mniej ruchu” w Ustawieniach albo w systemie (2.2.2, 2.3.3) */
+.calm *, .calm *::before, .calm *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+
+/* Tryb wymuszonych kolorów (Windows) */
+@media (forced-colors: active) { :focus-visible { outline: 3px solid CanvasText !important; } [aria-pressed="true"], [aria-current] { outline: 2px solid Highlight; outline-offset: -4px; } }
+@media print { .skip-link, .a11y-ed { display: none; } }
+
+/* Napisy, które były zbyt blade przez przezroczystość albo stały kolor (1.4.3) */
+.tree .lock, .tree .lock > div, .proj.lk, .kp-deco, .tb-proj, .vt-dd { opacity: 1 !important; } .tree .lock .nm, .proj.lk .pn, .kp-deco, .tb-proj, .vt-dd { color: var(--muted) !important; }
+.tb-run .tb-lbl, .tb-run, .gutter .rg { color: var(--ok) !important; }
+.t-str .vtype, .t-str > .vtype { background: #a14a07 !important; } .t-int .vtype { background: #1d5bbf !important; } .t-float .vtype { background: #0f6f68 !important; } .t-bool .vtype { background: #7e22ce !important; } .t-char .vtype { background: #b81d6b !important; } .t-obj .vtype { background: #6d3fd1 !important; } .t-list .vtype, .t-none .vtype { background: #4b5563 !important; } .vtype { color: #fff !important; }
+.ide-vscode.light .fi { color: #4d4d00 !important; } .ide-vscode.light .fi.jsx, .ide-vscode.light .fi.tsx, .ide-vscode.light .fi.ts, .ide-vscode.light .fi.css { color: #1d5b8f !important; } .ide-vscode.dark .fi { color: #cfd3a0 !important; }
+.path.off, .door.skip, .cell.done, .cell.miss, .chip.ttimer.paused { opacity: 1; } .path.off, .door.skip, .cell.miss { border-style: dashed; }
+.tab .x, .ftab .x { opacity: 1; }
+.fi.php { background: #565a93 !important; }
+[style*="#5fb865"] { color: var(--ok) !important; }
+.pm-st.s2 { background: #1f7a45 !important; } .pm-st.s3 { background: #1f66ad !important; } .pm-st.s4 { background: #a85a04 !important; } .pm-st.s5, .pm-st.bad { background: #b93535 !important; }
+.dark .vs-mid { color: #b39dff !important; }
+@media (max-width: 820px) { .sb-bar, .sb-bar .seg { flex-wrap: wrap; } .sb-bar .seg { flex-shrink: 1; } }
+.tlamp, .aaa-s, .bva-pt, .ccard2.soon { opacity: 1; }
+.fi.html { background: #b83a17 !important; } .ide-vscode .fi.html { background: none !important; } .light .pm-m { color: #b43a0c !important; } .dbv summary { color: var(--ok) !important; }
+[role=treeitem] { min-height: 24px; }
