@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CappyPasta - Game Design</title>
+  <meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappyPasta - Game Design: kurs projektowania gier z kapibarą Kapi – podstawy gamedevu (poziom 1) i projektowanie w praktyce (poziom 2): mechaniki, pętle rozgrywki, balans, level design, GDD, prototypy, playtesty i game jam. Interaktywne dema w lekcjach.">
   <link rel="icon" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +13,12 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/gd.css">
   <link rel="stylesheet" href="css/ui2.css">
+  <link rel="stylesheet" href="css/cappy-a11y.css">
 </head>
 <body class="light ide-pma">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-alert" class="sr-only" role="alert"></div>
   <div id="app"></div>
 
   <!-- ustawienia tej aplikacji (poziomy kursu, przygody, efekty uczenia się) -->
@@ -35,5 +40,7 @@
   <!-- game design: lekcje, typy zadań, Warsztat projektanta, źródła -->
   <script src="js/gdui.js"></script>
   <script src="js/ui2.js"></script>
+  <!-- dostępność (WCAG 2.2 AA) -->
+  <script src="js/cappy-a11y.js"></script>
 </body>
 </html>
