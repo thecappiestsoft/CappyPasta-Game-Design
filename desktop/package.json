@@ -1,7 +1,7 @@
 {
   "name": "cappypasta-game-design",
   "productName": "CappyPasta-Game-Design",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Kurs projektowania gier w przeglądarce: 2 poziomy, 640 zadań, 22 interaktywne dema, GDD, playtesty i game jam. Działa offline, za darmo.",
   "main": "main.js",
