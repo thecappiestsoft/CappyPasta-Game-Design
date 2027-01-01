@@ -29,7 +29,7 @@ let buf = [], bufT = 0; const say = t => { t = clean(t); if (!t || buf.includes(
 const CALM = 'cappy.calm'; let calm; try { calm = localStorage.getItem(CALM); } catch (e) { calm = null; } calm = calm === null ? matchMedia('(prefers-reduced-motion: reduce)').matches : calm === '1';
 const setCalm = v => { calm = v; document.documentElement.classList.toggle('calm', v); }; setCalm(calm);
 const wrap = (n, f) => { const o = window[n]; if (typeof o === 'function') window[n] = function () { return f.call(this, o, arguments); }; };
-wrap('confetti', (o, a) => (calm ? undefined : o.apply(null, a)));
+wrap('confetti', (o, a) => (calm ? window.fanfara && window.fanfara(a[0]) : o.apply(null, a))); /* bez ruchu zostaje sam dźwięk */
 wrap('kapiSay', (o, a) => { say(a[0]); return o.apply(null, a); });
 wrap('toast', (o, a) => { say(a[0]); return o.apply(null, a); });
 wrap('scrollToTask', (o, a) => { if (!calm) return o.apply(null, a); const t = document.querySelector('.task'); if (t) t.scrollIntoView({ block: 'start' }); });

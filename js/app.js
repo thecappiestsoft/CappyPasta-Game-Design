@@ -280,7 +280,21 @@ function beep(type) {
     seq.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type === 'bad' ? 'sawtooth' : 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d); t += d; });
   } catch (e) { }
 }
+/* dźwięk do konfetti: fanfara przy większych sukcesach, krótka trąbka urodzinowa przy pojedynczym zadaniu. Kilka naraz = jeden dźwięk. */
+let fanN = 0, fanT = 0, fanEnd = 0;
+function fanfara(n = 60) {
+  if (!S.sound) return; fanN = Math.max(fanN, n); clearTimeout(fanT); fanT = setTimeout(() => {
+    const big = fanN >= 40; fanN = 0;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); const t0 = AC.currentTime + .02; if (t0 < fanEnd) return;
+      const ton = (f, t, d, v, typ) => { const s = t0 + t, g = AC.createGain(), l = AC.createBiquadFilter(); l.type = typ === 'rog' ? 'bandpass' : 'lowpass'; l.Q.value = typ === 'rog' ? .8 : 1; if (typ === 'rog') l.frequency.value = 1100; else { l.frequency.setValueAtTime(f * 1.5, s); l.frequency.linearRampToValueAtTime(f * 5, s + .05); l.frequency.linearRampToValueAtTime(f * 3, s + d); } g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .025); g.gain.setValueAtTime(v, s + d * .7); g.gain.linearRampToValueAtTime(0, s + d);
+        for (const c of [-6, 6]) { const o = AC.createOscillator(); o.type = 'sawtooth'; o.detune.value = c; if (typ === 'rog') { o.frequency.setValueAtTime(f * .72, s); o.frequency.linearRampToValueAtTime(f, s + .09); o.frequency.setValueAtTime(f, s + d * .75); o.frequency.linearRampToValueAtTime(f * .8, s + d); } else o.frequency.value = f; o.connect(l); o.start(s); o.stop(s + d + .03); } l.connect(g); g.connect(AC.destination); };
+      if (big) { [[392, 0, .13], [523, .14, .13], [659, .28, .13], [784, .42, .34], [659, .8, .15], [784, .97, .75]].forEach(([f, t, d]) => ton(f, t, d, .09)); ton(523, .97, .75, .05); ton(659, .97, .75, .05); fanEnd = t0 + 1.75; } else { ton(466, .2, .42, .1, 'rog'); fanEnd = t0 + .65; }
+    } catch (e) { }
+  }, 60);
+}
 function confetti(n = 60) {
+  fanfara(n);
   const cols = { robot: ['#3ddc84', '#90a4ae', '#e53935', '#ffca28', '#42a5f5'], mechanik: ['#455a64', '#ffca28', '#ff7043', '#90a4ae', '#26a69a'], profesor: ['#212121', '#ffca28', '#5c6bc0', '#e53935', '#8d6e63'] }[S.theme] || ['#3ddc84', '#ffca28', '#e53935'];
   for (let i = 0; i < n; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = pick(cols); c.style.animationDuration = (1.6 + Math.random() * 1.6) + 's'; c.style.animationDelay = Math.random() * .4 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3600); }
 }
@@ -297,7 +311,7 @@ function addXP(n) {
   const td = todayStr(); if (S.today.d !== td) S.today = { d: td, xp: 0 };
   const wasGoal = S.today.xp >= 50; S.today.xp += n; touchStreak();
   const after = levelOf(S.xp).lv;
-  if (after > before) setTimeout(() => { beep('lvl'); confetti(90); modal(`<div class="mb" style="text-align:center">${capy({ size: 170, mood: 'wow' })}<h2>🎉 ${tr('levelUp')}</h2><h1>${tr('level')} ${after} – ${lvTitle(after)}</h1></div><div class="mf"><button class="btn pri" data-act="close">${tr('ok')}</button></div>`); }, 700);
+  if (after > before) setTimeout(() => { confetti(90); modal(`<div class="mb" style="text-align:center">${capy({ size: 170, mood: 'wow' })}<h2>🎉 ${tr('levelUp')}</h2><h1>${tr('level')} ${after} – ${lvTitle(after)}</h1></div><div class="mf"><button class="btn pri" data-act="close">${tr('ok')}</button></div>`); }, 700);
   if (!wasGoal && S.today.xp >= 50) setTimeout(() => toast('🎯 ' + tr('dailyDone')), 1200);
 }
 function checkBadges() {
@@ -706,7 +720,7 @@ function doneView(L) {
 }
 function finishLesson() {
   const L = course()[V.ci].lessons[V.li], ts = stageTasks(L);
-  if (ts.every(t => S.done[t.id] && S.done[t.id].ok)) { const stars = starsFor(ts, S.done).stars; S.stars[L.id] = Math.max(S.stars[L.id] || 0, stars); checkBadges(); save(); V.phase = 'done'; confetti(); beep('lvl'); kapiSay(pick(tr(starsFor(ts, S.done).perfect ? 'correct' : 'lessonDone')), 'wow'); }
+  if (ts.every(t => S.done[t.id] && S.done[t.id].ok)) { const stars = starsFor(ts, S.done).stars; S.stars[L.id] = Math.max(S.stars[L.id] || 0, stars); checkBadges(); save(); V.phase = 'done'; confetti(); kapiSay(pick(tr(starsFor(ts, S.done).perfect ? 'correct' : 'lessonDone')), 'wow'); }
   else { V.ti = firstUndone(L); }
   renderMain(); scrollTop();
 }
