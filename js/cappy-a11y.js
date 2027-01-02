@@ -3,6 +3,7 @@
 
 // cappy-a11y v1 – announce (dostosowane: gdy otwarte jest okno, komunikat trafia do środka, bo reszta strony jest wtedy wyłączona)
 const A11Y_LIVE = {};
+const TYTUL = document.title, NAZWA = TYTUL.split(' – ')[0]; // stały tytuł strony startowej i sama nazwa kursu
 function announce(text, urgent = false) {
   const id = urgent ? 'a11y-alert' : 'a11y-polite';
   const el = A11Y_LIVE[id] = A11Y_LIVE[id] || document.getElementById(id);
@@ -93,7 +94,7 @@ function refocus() {
   if (ov && ov !== modalEl) { if (!modalEl) opener = last; modalEl = ov; const t = ov.querySelector('.mh, h2, h1, p'); set(ov, 'role', 'dialog'); set(ov, 'aria-modal', 'true'); set(ov, 'aria-label', t ? clean(t.innerHTML).replace(/✕/g, '').trim() : 'CappyPasta'); ov.tabIndex = -1; const e = last && last.key && kbd && $$(last.key, ov)[0]; (e || ov).focus({ preventScroll: true }); return; }
   if (!ov && modalEl) { modalEl = null; last = opener; opener = null; if (lost()) { const e = last && last.key && $$(last.key).find(x => x.getClientRects().length) || main(); if (e) e.focus({ preventScroll: true }); } }
   const v = VW(), sc = [v.view, v.view === 'lesson' ? [v.ci, v.li, v.phase] : '', window.S && S.onboarded, window.S && S.course].join('|');
-  if (sc !== screen_) { const first = !screen_; screen_ = sc; const h = main() && [...main().querySelectorAll('h1')][0]; const app = (document.querySelector('.tb-name') || {}).textContent || 'CappyPasta'; document.title = (h && v.view !== 'welcome' ? clean(h.innerHTML) + ' – ' : '') + app; if (!first && !ov) { if (h) say(h.innerHTML); if (lost() || last && !last.el.isConnected) { const m = main(); if (m) m.focus({ preventScroll: true }); } } return; }
+  if (sc !== screen_) { const first = !screen_; screen_ = sc; const h = main() && [...main().querySelectorAll('h1')][0]; const app = (document.querySelector('.tb-name') || {}).textContent || NAZWA; document.title = h && v.view !== 'welcome' ? clean(h.innerHTML) + ' – ' + app : document.documentElement.lang === 'en' ? app : TYTUL; if (!first && !ov) { if (h) say(h.innerHTML); if (lost() || last && !last.el.isConnected) { const m = main(); if (m) m.focus({ preventScroll: true }); } } return; }
   if (!ov && kbd && last && !last.el.isConnected && lost()) { const z = last.key ? $$(last.key) : [], e = z[Math.max(0, last.n)] || z[0]; let to = e && !e.disabled && e.getClientRects().length ? e : document.querySelector('.fb [data-act=nexttask], .task [data-act=nexttask]'); if (!to) { to = document.querySelector('.task') || main(); if (to && !to.hasAttribute('tabindex')) to.tabIndex = -1; } if (to) { const s = last.s; to.focus({ preventScroll: true }); if (s && to === e && to.setSelectionRange) try { to.setSelectionRange(...s); } catch (x) { /* pole bez zaznaczenia */ } } }
 }
 /* wynik uruchomienia i sprawdzania */
